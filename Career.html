@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aquagreen TECH SOLUTIONS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e8fdf3, #f7fff9, #d6fdea); 
+  }
+
+  /* ================= NAVBAR ================= */
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 0px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+    z-index: 1000;
+  }
+
+  .navbar.scrolled {
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 25%, #00CFFF 60%, #6CC04A 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid rgba(0, 207, 255, 0.6);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    transition: all 0.5s ease-in-out;
+  }
+
+  .nav-links li,
+  .dropdown-menu li,
+  .sub-dropdown-menu li {
+    list-style: none;
+  }
+
+  .logo img {
+    height: 100px;
+  }
+
+  .menu-toggle {
+    display: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-links li {
+    position: relative;
+  }
+
+  .nav-links > li > a {
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links > li > a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #00CFFF, #6CC04A);
+    transition: width 0.3s ease-in-out;
+  }
+
+  .nav-links > li > a:hover {
+    color: #ff7b00;
+  }
+
+  .nav-links > li > a:hover::after {
+    width: 100%;
+  }
+
+  /* ================= DESKTOP DROPDOWNS ================= */
+  .dropdown-menu,
+  .sub-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    background: #fff;
+    min-width: 200px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    flex-direction: column;
+    z-index: 1000;
+  }
+
+  .dropdown-menu a,
+  .sub-dropdown-menu a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .dropdown-menu a:hover,
+  .sub-dropdown-menu a:hover {
+    background: #ff7b00;
+    color: white;
+  }
+
+  .nav-links li:hover > .dropdown-menu {
+    display: flex;
+  }
+
+  .sub-dropdown:hover > .sub-dropdown-menu {
+    display: flex;
+    top: 0;
+    left: 100%;
+  }
+
+  .arrow {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+  }
+
+  .arrow.rotate {
+    transform: rotate(180deg);
+  }
+
+  /* ================= MOBILE VIEW ================= */
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 15px 20px;
+      background: rgba(0, 0, 0, 0.95);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Logo scales */
+    .logo img {
+      height: 60px;
+      max-width: 160px;
+    }
+
+    /* Hamburger menu */
+    .menu-toggle {
+      display: block;
+      font-size: 28px;
+      color: #fff;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    /* Sidebar Nav */
+    .nav-links {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      height: 100vh;
+      width: 260px;
+      background: #111;
+      flex-direction: column;
+      padding: 80px 20px;
+      transition: left 0.3s ease-in-out;
+      overflow-y: auto;
+    }
+
+    .nav-links.active {
+      left: 0;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    /* Sidebar Links */
+    .nav-links > li {
+      width: 100%;
+    }
+
+    .nav-links > li > a {
+      color: #fff;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Sidebar Dropdown (Mobile) */
+    .dropdown-menu {
+      background: #1a1a1a;
+      margin: 5px 0 10px 0;
+      border-radius: 6px;
+      padding: 6px 0;
+      display: none;
+      flex-direction: column;
+    }
+
+    .dropdown-menu a {
+      color: #ddd;
+      font-size: 15px;
+      padding: 12px 18px;
+      display: block;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: normal;   /* allow wrapping */
+      word-break: break-word; /* break long words */
+      line-height: 1.4em;
+    }
+
+    .dropdown-menu a:hover {
+      background: #262626;
+      color: #ffcc00;
+    }
+
+    .dropdown-menu.show {
+      display: flex !important;
+    }
+
+    /* Arrow improvements */
+    .arrow {
+      font-size: 12px;
+      margin-left: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .arrow.rotate {
+      transform: rotate(180deg);
+    }
+
+    /* Mobile-only extra links */
+    .mobile-only {
+      display: block;
+    }
+
+    .mobile-only a {
+      color: #ffcc00;
+      font-weight: bold;
+    }
+  }
+
+  /* ================= RESPONSIVE SWITCH ================= */
+  .navbar-desktop { display: flex; }
+  .navbar-mobile { display: none; }
+
+  @media (max-width: 768px) {
+    .navbar-desktop { display: none; }
+    .navbar-mobile { display: flex; }
+  }
+</style>
+
+</head>
+<body>
+
+  <!-- Navbar -->
+<!-- DESKTOP NAVBAR -->
+<!-- DESKTOP NAVBAR -->
+<nav class="navbar navbar-desktop" id="navbarDesktop">
+  <a href="index.html" class="logo">
+    <img src="images/LOGO_02.png" alt="Aquagreen Logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="About.html">ABOUT US</a></li>
+
+    <!-- Products -->
+    <li class="dropdown">
+      <a href="PRODUCT.html">PRODUCTS</a>
+      <ul class="dropdown-menu">
+     
+        <li><a href="STP.html">Sewage Treatment Plants (STP)</a></li>
+        <li><a href="ETP.html">Effluent Treatment Plants (ETP)</a></li>
+        <li><a href="CETP.html">Common Effluent Treatment Plants (CETP)</a></li>
+        <li><a href="RO.html">Reverse Osmosis (RO)</a></li>
+        <li><a href="MEE.html">Multiple Effect Evaporators (MEE)</a></li>
+        <li><a href="ZLD.html">Zero Liquid Discharge Systems (ZLD)</a></li>
+        <li><a href="Softnres.html">Softeners Plant</a></li>
+        <li><a href="DM.html">Demineralization Plants (DM)</a></li>
+        <li><a href="Ozonw_SyS.html">Ozone System</a></li>
+        <li><a href="UF.html">Ultrafiltration System (UF)</a></li>
+        <li><a href="DAF.html">Dissolved Air Flotation Unit (DAF)</a></li>
+        <li><a href="Clasifier.html">Primary & Secondary Clarifier</a></li>
+        <li><a href="Wet.html">Wet Fume Scrubber</a></li>
+        <li><a href="OCEMS.html">Online Continuous Effluent Monitoring System(OCEMS)</a></li>
+      </ul>
+    </li>
+
+    <!-- Services -->
+    <li class="dropdown">
+      <a href="Services.html">SERVICES</a>
+      <ul class="dropdown-menu">
+        <li><a href="AMC.html">AMC Services/ Operation & Maintenance Services</a></li>
+        <li><a href="Env_Monitoring.html">Environmental Monitoring</a></li>
+        <li><a href="ENv_Managment.html">Environmental Management</a></li>
+        <li><a href="EPR.html">EPR Registration</a></li>
+        <li><a href="CGWA.html">NOC from CGWA</a></li>
+        <li><a href="MPCB.html">MPCB Consent Management</a></li>
+        <li><a href="CHEmical.html">Chemicals Supply</a></li>
+      </ul>
+    </li>
+
+    <li><a href="Our_Work.html">PROJETCS</a></li>
+         <li><a href="Gallery.html">OUR CULTURE</a></li>
+<li><a href="Career.html" style="color:#ff7b00;">CAREER</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- MOBILE NAVBAR -->
+<nav class="navbar navbar-mobile" id="navbarMobile">
+  <a href="index.html" class="logo">
+    <img src="images/LOGO_02.png" alt="Aquagreen Logo">
+  </a>
+  <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="About.html">ABOUT US</a></li>
+
+    <!-- Mobile Products -->
+    <li class="dropdown">
+      <a href="#" class="dropdown-toggle">
+        PRODUCTS <span class="arrow">▼</span>
+      </a>
+      <ul class="dropdown-menu">
+        <li><a href="STP.html">Sewage Treatment Plants (STP)</a></li>
+        <li><a href="ETP.html">Effluent Treatment Plants (ETP)</a></li>
+        <li><a href="CETP.html">Common Effluent Treatment Plants (CETP)</a></li>
+        <li><a href="RO.html">Reverse Osmosis (RO)</a></li>
+        <li><a href="MEE.html">Multiple Effect Evaporators (MEE)</a></li>
+        <li><a href="ZLD.html">Zero Liquid Discharge Systems (ZLD)</a></li>
+        <li><a href="Softnres.html">Softeners Plant</a></li>
+        <li><a href="DM.html">Demineralization Plants (DM)</a></li>
+        <li><a href="Ozonw_SyS.html">Ozone System</a></li>
+        <li><a href="UF.html">Ultrafiltration System (UF)</a></li>
+        <li><a href="DAF.html">Dissolved Air Flotation Unit (DAF)</a></li>
+        <li><a href="Clasifier.html">Primary & Secondary Clarifier</a></li>
+        <li><a href="Wet.html">Wet Fume Scrubber</a></li>
+        <li><a href="OCEMS.html">Online Continuous Effluent Monitoring System(OCEMS)</a></li>
+        <!-- All Products Button -->
+               <li><a href="PRODUCT.html" style="font-weight:bold; color:#ff7b00;">All Products →</a></li>
+      </ul>
+    </li>
+
+    <!-- Mobile Services -->
+    <li class="dropdown">
+      <a href="#" class="dropdown-toggle">
+        SERVICES <span class="arrow">▼</span>
+      </a>
+      <ul class="dropdown-menu">
+        <li><a href="AMC.html">AMC Services/ Operation & Maintenance Services</a></li>
+        <li><a href="Env_Monitoring.html">Environmental Monitoring</a></li>
+        <li><a href="ENv_Managment.html">Environmental Management</a></li>
+        <li><a href="EPR.html">EPR Registration</a></li>
+        <li><a href="CGWA.html">NOC from CGWA</a></li>
+        <li><a href="MPCB.html">MPCB Consent Management</a></li>
+        <li><a href="CHEmical.html">Chemicals Supply</a></li>
+        <li><a href="Services.html" style="font-weight:bold; color:#ff7b00;">All Services →</a></li>
+      </ul>
+    </li>
+
+    <li><a href="Our_Work.html">PROJETCS</a></li>
+         <li><a href="Gallery.html">OUR CULTURE</a></li>
+    <li><a href="Career.html">CAREER</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+
+<div class="overlay" id="overlay"></div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const overlay = document.getElementById('overlay');
+
+const navbarDesktop = document.getElementById('navbarDesktop');
+const navbarMobile = document.getElementById('navbarMobile');
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbarDesktop?.classList.add('scrolled');
+    navbarMobile?.classList.add('scrolled');
+  } else {
+    navbarDesktop?.classList.remove('scrolled');
+    navbarMobile?.classList.remove('scrolled');
+  }
+});
+
+    // Mobile menu toggle
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      overlay.classList.toggle('show');
+    });
+
+    overlay.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      overlay.classList.remove('show');
+      closeAllMenus();
+    });
+
+    // Dropdown toggle
+    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          const menu = toggle.nextElementSibling;
+          const arrow = toggle.querySelector('.arrow');
+          menu.classList.toggle('show');
+          arrow.classList.toggle('rotate');
+          closeOthers(menu, '.dropdown-menu');
+        }
+      });
+    });
+
+    // Sub-dropdown toggle
+    document.querySelectorAll('.sub-dropdown > a').forEach(sub => {
+      sub.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          const subMenu = sub.nextElementSibling;
+          subMenu.classList.toggle('show');
+          closeOthers(subMenu, '.sub-dropdown-menu');
+        }
+      });
+    });
+
+    function closeOthers(current, selector) {
+      document.querySelectorAll(selector).forEach(menu => {
+        if (menu !== current) menu.classList.remove('show');
+      });
+      document.querySelectorAll('.arrow').forEach(arrow => {
+        if (!arrow.closest(selector).classList.contains('show')) {
+          arrow.classList.remove('rotate');
+        }
+      });
+    }
+
+    function closeAllMenus() {
+      document.querySelectorAll('.dropdown-menu, .sub-dropdown-menu').forEach(menu => {
+        menu.classList.remove('show');
+      });
+      document.querySelectorAll('.arrow').forEach(arrow => {
+        arrow.classList.remove('rotate');
+      });
+    }
+
+    // Close sidebar after clicking a link
+    document.querySelectorAll('.nav-links > li > a:not(.dropdown-toggle)').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          navLinks.classList.remove('active');
+          overlay.classList.remove('show');
+          closeAllMenus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+<!-- Career Page Hero Section -->
+<section id="career-hero" style="position:relative; width:100%; height:60vh; overflow:hidden; margin-top:0;">
+  <!-- Background Image with Overlay -->
+  <div style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:0;">
+    <img src="images/careerpage.jpg" alt="Career Background" 
+         style="width:100%; height:100%; object-fit:cover; filter:brightness(0.7);">
+    <div style="position:absolute; top:0; left:0; width:100%; height:100%; 
+                background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3));"></div>
+  </div>
+  
+  <!-- Hero Content -->
+  <div style="position:relative; z-index:1; height:100%; display:flex; flex-direction:column; 
+              justify-content:center; align-items:center; text-align:center; padding:0 20px;">
+    <h1 style="font-size:3rem; font-family: 'Times New Roman', Times, serif; font-weight:bold; color:#fff; margin-bottom:20px; 
+               text-shadow:2px 2px 8px rgba(0,0,0,0.5);">
+      JOIN OUR <span style="color:#4e67c0 ;">TEAM</span>
+    </h1>
+    <p style="font-size:1.3rem; max-width:800px; color:#f1f1f1; line-height:1.8; 
+              text-shadow:1px 1px 3px rgba(0,0,0,0.5);">
+      Be part of a company that's making a difference in environmental sustainability
+    </p>
+    <a href="#job-openings" style="display:inline-block; font-family: 'Times New Roman', Times, serif;
+ margin-top:30px; padding:14px 32px; 
+                              background-color: #405482 ; color:#fff; 
+                              text-decoration:none; font-weight:600; font-size:1.3rem; 
+                              border-radius:50px; box-shadow:0 8px 20px rgba(0,0,0,0.3); 
+                              transition:all 0.3s ease;">
+      <i class="fas fa-search"></i> View Open Positions
+    </a>
+  </div>
+  
+  <!-- Scroll Indicator -->
+  <div style="position:absolute; bottom:30px; left:50%; transform:translateX(-50%); z-index:2; 
+              animation:bounce 2s infinite;">
+    <i class="fas fa-chevron-down" style="color:#fff; font-size:24px;"></i>
+  </div>
+  
+  <style>
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform:translateY(0) translateX(-50%); }
+      40% { transform:translateY(-20px) translateX(-50%); }
+      60% { transform:translateY(-10px) translateX(-50%); }
+    }
+  </style>
+</section>
+
+<!-- Main Career Content Section -->
+<section id="careers" style="padding:80px 20px; font-family:'Poppins', sans-serif; 
+                            background:linear-gradient(135deg, #e8fdf3, #f7fff9, #d6fdea);">
+  
+  <!-- Why Join Us Section -->
+  <div style="max-width:1100px; margin:0 auto 80px; text-align:center;">
+    <h2 style="font-size:3rem; font-family: 'Times New Roman', Times, serif; font-weight:700; color:#374b95 ; margin-bottom:20px; position:relative; display:inline-block;">
+      Why Join<span style="color:#f16136  ;"> Aquagreen Tech Solutions ?</span>
+      <!-- <span style="position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); 
+                 width:60%; height:4px; background:linear-gradient(90deg, #6CC04A, #00CFFF); 
+                 border-radius:2px;"></span> -->
+    </h2>
+    
+    <p style="font-size:1.2rem; color:#444; margin:30px auto; line-height:1.8; max-width:800px;">
+      At Aquagreen Tech Solutions, we believe in empowering people and creating a greener tomorrow.  
+      If you are passionate about <b>innovation, sustainability, and growth</b>, then you are in the right place.
+    </p>
+    
+    <!-- Benefits Cards -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:30px; margin-top:50px;">
+      <!-- Card 1 -->
+      <div style="background:#fff; padding:30px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.08); 
+                  text-align:left; transition:all 0.3s ease;">
+        <div style="width:60px; height:60px; background:rgba(108, 192, 74, 0.15); border-radius:50%; 
+                    display:flex; justify-content:center; align-items:center; margin-bottom:20px;">
+          <i class="fas fa-leaf"  style="font-size:24px; color:#6CC04A;"></i>
+        </div>
+        <h3 style="font-size:1.5rem; font-family: 'Times New Roman', Times, serif; color:#333; margin-bottom:15px;">Meaningful Work</h3>
+        <p style="color:#666; line-height:1.6;">
+          Make a real impact on the environment with work that contributes to sustainability and conservation.
+        </p>
+      </div>
+      
+      <!-- Card 2 -->
+      <div style="background:#fff; padding:30px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.08); 
+                  text-align:left; transition:all 0.3s ease;">
+        <div style="width:60px; height:60px; background:rgba(0, 207, 255, 0.15); border-radius:50%; 
+                    display:flex; justify-content:center; align-items:center; margin-bottom:20px;">
+          <i class="fas fa-chart-line" style="font-size:24px; color:#00CFFF;"></i>
+        </div>
+        <h3 style="font-size:1.5rem; font-family: 'Times New Roman', Times, serif; color:#333; margin-bottom:15px;">Growth Opportunities</h3>
+        <p style="color:#666; line-height:1.6;">
+          Continuous learning, professional development, and career advancement in a rapidly growing industry.
+        </p>
+      </div>
+      
+      <!-- Card 3 -->
+      <div style="background:#fff; padding:30px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.08); 
+                  text-align:left; transition:all 0.3s ease;">
+        <div style="width:60px; height:60px; background:rgba(242, 77, 41, 0.15); border-radius:50%; 
+                    display:flex; justify-content:center; align-items:center; margin-bottom:20px;">
+          <i class="fas fa-users" style="font-size:24px; color:#F24D29;"></i>
+        </div>
+        <h3 style="font-size:1.5rem; font-family: 'Times New Roman', Times, serif; color:#333; margin-bottom:15px;">Collaborative Culture</h3>
+        <p style="color:#666; line-height:1.6;">
+          Work with a diverse team of experts who are passionate about innovation and environmental solutions.
+        </p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Job Openings Section -->
+  <div id="job-openings" style="max-width:1100px; margin:0 auto; text-align:center; scroll-margin-top:100px;">
+
+    <!-- Current Openings with Modern Design -->
+<!-- Job Openings Section -->
+<div id="job-openings" style="max-width:1400px; margin:0 auto; text-align:center; scroll-margin-top:100px; padding:0 40px;">
+
+  <!-- Job Cards Row -->
+  <div class="job-cards-row">
+
+    <!-- Job Card -->
+    <div class="job-card">
+      <h4>Project Manager</h4>
+      <div class="job-info">
+        <div class="tags">
+          <span>5-10 years experience</span>
+          <span>1 Position</span>
+        </div>
+        <div class="note">Male candidates preferred</div>
+      </div>
+      <a href="#" onclick="document.getElementById('name').focus(); return false;">Apply Now</a>
+    </div>
+
+    <!-- Senior Sales Executive -->
+    <div class="job-card">
+      <h4>Senior Sales Executive</h4>
+      <div class="job-info">
+        <div class="tags">
+          <span>5-10 years experience</span>
+          <span>1 Position</span>
+        </div>
+        <div class="note">Male & Female candidates</div>
+      </div>
+      <a href="#" onclick="document.getElementById('name').focus(); return false;">Apply Now</a>
+    </div>
+
+    <!-- Accounts Manager -->
+    <div class="job-card">
+      <h4>Accounts Manager</h4>
+      <div class="job-info">
+        <div class="tags">
+          <span>5-10 years experience</span>
+          <span>1 Position</span>
+        </div>
+        <div class="note">Female candidates preferred</div>
+      </div>
+      <a href="#" onclick="document.getElementById('name').focus(); return false;">Apply Now</a>
+    </div>
+
+    <!-- Project Executive -->
+    <div class="job-card">
+      <h4>Project Executive</h4>
+      <div class="job-info">
+        <div class="tags">
+          <span>1-2 years experience</span>
+          <span>2 Positions</span>
+        </div>
+        <div class="note">Male candidates preferred</div>
+      </div>
+      <a href="#" onclick="document.getElementById('name').focus(); return false;">Apply Now</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- Styles -->
+<style>
+  .job-cards-row {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 60px;
+    justify-content: center;
+    flex-wrap: nowrap; /* ✅ All in one row on large screens */
+  }
+
+  .job-card {
+    flex: 1 1 300px;
+    max-width: 300px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+    transition: all 0.3s ease;
+  }
+  .job-card h4 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #f16136 ;
+    margin-bottom: 15px;
+    font-family: 'Times New Roman', Times, serif;
+  }
+  .job-card .job-info {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+  }
+  .job-card .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .job-card .tags span {
+    background: #e9f8ef;
+    color: #0077b6;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+  }
+  .job-card .note {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  .job-card a {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #405482 ;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    font-family: 'Times New Roman', Times, serif;
+  }
+  .job-card:hover {
+    transform: translateY(-5px);
+    border-color: #405482 ;
+  }
+  .job-card a:hover {
+    background: #0077b6 !important;
+  }
+
+  /* ✅ Mobile Responsive */
+  @media(max-width: 992px) {
+    .job-cards-row {
+      flex-wrap: wrap; /* stack cards in rows */
+      justify-content: center;
+    }
+    .job-card {
+      flex: 1 1 45%; /* 2 per row on tablets */
+      max-width: 100%;
+    }
+  }
+
+  @media(max-width: 600px) {
+    .job-card {
+      flex: 1 1 100%; /* 1 per row on small mobile */
+    }
+  }
+</style>
+
+
+
+    <!-- Application Section -->
+<div id="apply-section" style="margin-top:80px; background:#fff; padding:50px; border-radius:12px; border:1px solid #e0e0e0; box-shadow:0 8px 20px rgba(0,0,0,0.05);">
+
+  <div style="position:relative; z-index:1;">
+    <h3 style="font-size:2.8rem; font-family: 'Times New Roman', Times, serif; font-weight:700; color:#374b95 ; margin-bottom:30px; text-align:center;">
+      Submit Your Application
+    </h3>
+    
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;">
+      
+      <!-- Left Side: Form -->
+      <div>
+        <form action="upload_resume.php" method="post" enctype="multipart/form-data" style="text-align:left;">
+          
+          <!-- Name Field -->
+          <div style="margin-bottom:20px;">
+            <label for="name" style="font-weight:600; color:#333; display:block; margin-bottom:8px;">
+              Full Name
+            </label>
+            <input type="text" id="name" name="name" required 
+              style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-size:1rem; outline:none;">
+          </div>
+          
+          <!-- Email Field -->
+          <div style="margin-bottom:20px;">
+            <label for="email" style="font-weight:600; color:#333; display:block; margin-bottom:8px;">
+              Email Address
+            </label>
+            <input type="email" id="email" name="email" required 
+              style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-size:1rem; outline:none;">
+          </div>
+          
+          <!-- Position Field -->
+          <div style="margin-bottom:20px;">
+            <label for="position" style="font-weight:600; color:#333; display:block; margin-bottom:8px;">
+              Position Applied For
+            </label>
+            <select id="position" name="position" required 
+              style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-size:1rem; outline:none;">
+              <option value="" disabled selected>Select a position</option>
+              <option value="Project Manager">Project Manager</option>
+              <option value="Senior Sales Executive">Senior Sales Executive</option>
+              <option value="Accounts Manager">Accounts Manager</option>
+              <option value="Junior Project Executive">Junior Project Executive</option>
+            </select>
+          </div>
+          
+          <!-- Resume Upload -->
+          <div style="margin-bottom:25px;">
+            <label for="resume" style="font-weight:600; color:#333; display:block; margin-bottom:8px;">
+              Upload Resume
+            </label>
+            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required 
+              style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-size:0.95rem;">
+            <p style="margin-top:8px; font-size:0.85rem; color:#666;">Accepted formats: PDF, DOC, DOCX (Max 5MB)</p>
+          </div>
+          
+          <!-- Submit Button -->
+          <button type="submit" 
+            style="width:100%; font-family: 'Times New Roman', Times, serif; padding:14px; background:#405482 ; color:#fff; font-size:1.3rem; font-weight:600; border:none; border-radius:6px; cursor:pointer; transition:all 0.3s ease;">
+            Submit Application
+          </button>
+        </form>
+      </div>
+      
+      <!-- Right Side: Info -->
+      <div style="padding:20px; border:1px solid #eee; border-radius:8px; background:#fafafa;">
+        <h4 style="font-size:1.5rem; font-family: 'Times New Roman', Times, serif; color:#374b95 ; margin-bottom:20px;">Application Process</h4>
+        
+        <!-- Process Steps -->
+        <div style="text-align:left; font-size:0.95rem; color:#555; line-height:1.6;">
+          <p><strong>1. Submit Application:</strong> Fill out the form and upload your resume.</p>
+          <p><strong>2. Initial Screening:</strong> HR reviews your application and contacts shortlisted candidates.</p>
+          <p><strong>3. Interview Process:</strong> Attend interviews with our team.</p>
+          <p><strong>4. Onboarding:</strong> Selected candidates will officially join Aquagreen Tech.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+<!-- ============ FOOTER ============ -->
+
+
+
+<!-- Floating Contact Section -->
+<div class="floating-contact">
+  
+  <!-- Contact Button + Text Wrapper -->
+  <div class="contact-btn-wrapper">
+    <div class="vertical-text">Get in Touch</div>
+    <a href="contact.html" class="float-btn contact">
+      <i class="fas fa-info"></i>
+    </a>
+  </div>
+
+  <!-- WhatsApp Icon -->
+  <a href="https://wa.me/9766878070" target="_blank" class="float-btn whatsapp">
+    <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" alt="WhatsApp">
+  </a>
+
+</div>
+
+<!-- CSS -->
+<style>
+  .floating-contact {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 9999;
+  }
+
+  .contact-btn-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Vertical Text */
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px; /* place above button */
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 1px;
+  opacity: 1; /* ✅ Always visible */
+
+  /* ✅ White background styling */
+  background: #fff;
+  padding: 6px 4px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+  /* Common Button Style */
+  .float-btn {
+    background: #25D366;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: white; 
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .float-btn img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .float-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Contact Icon Different Color */
+  .float-btn.contact {
+    background:#F24D29 ;
+  }
+
+  /* ✅ Change <i> icon color to orange */
+  .float-btn.contact i {
+    color: white;
+  }
+</style>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer" style="background: linear-gradient(135deg, #e8fdf3, #f7fff9, #d6fdea); color:#333; font-family:'Poppins', sans-serif; position:relative; overflow:hidden;">
+
+  <!-- Decorative Overlay -->
+  <div style="position:absolute; inset:0; background:radial-gradient(circle at top left, rgba(7,214,122,0.12), transparent 60%), radial-gradient(circle at bottom right, rgba(11,163,78,0.12), transparent 60%); z-index:0;"></div>
+
+  <!-- Top Section -->
+  <div class="footer-grid">
+
+    <!-- Logo + About -->
+    <div>
+      <img src="images/LOGO_02.png" alt="Aquagreen Logo" style="height:200px; margin-bottom:20px; max-width:100%;">
+      <p style="line-height:1.8; font-size:15px; color:#444; text-align:justify;">
+        At <strong>Aquagreen Tech Solutions</strong>, we are committed to advancing environmental sustainability by delivering innovative, cost-effective, and compliant solutions across water and wastewater treatment, pollution control board certification, energy management, water audits, industrial fabrication, and the provision of specialized water treatment chemicals.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-contact">
+      <h3 style="font-size:24px; font-family: 'Times New Roman', Times, serif; margin-bottom:18px; color:#f16136; letter-spacing:0.5px;">Contact Us</h3>
+      <p style="line-height:1.9; font-size:15px; color:#444; margin:0;">
+        <strong>Office Address:</strong><br>
+        Office No. 171, Jai Ganesh Vision B Wing, Akurdi, Pune 411035<br><br>
+        <strong>Registered Address:</strong><br>
+        A201, Renuka Gulmohar 2, B/H City One Mall, Morwadi, Pimpri Pune-411018<br><br>
+        <strong>Phone:</strong> 9766878070 / 7276368070<br>
+        <strong>Email:</strong> <a href="mailto:aquagreentechs@gmail.com" style="color:#0BA34E; text-decoration:none;">aquagreentechs@gmail.com</a>
+      </p>
+    </div>
+
+    <!-- Socials -->
+    <div class="footer-socials">
+      <h3 style="font-size:24px; font-family: 'Times New Roman', Times, serif; margin-bottom:18px; color:#f16136; letter-spacing:0.5px;">Follow Us</h3>
+      <div class="socials" style="display:flex; gap:18px; font-size:30px; justify-content:flex-end; align-items:center;">
+        <a href="#" class="social-icon"><i class="ri-facebook-circle-fill"></i></a>
+        <a href="#" class="social-icon"><i class="ri-linkedin-box-fill"></i></a>
+        <a href="https://www.instagram.com/aquagreen_tech_solutions/?igsh=a2k2c2l1cmtvajVw&utm_source=qr#" class="social-icon"><i class="ri-instagram-fill"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div style="text-align:center; padding:18px 20px; font-size:14px; color:#fff; background:linear-gradient(90deg,#6CC04A,#00CFFF,#3A8E3D); position:relative; z-index:1;">
+    © <script>document.write(new Date().getFullYear());</script> Aquagreen Tech Solutions. All Rights Reserved.<br>
+    <span style="font-size:13px; color:#f1f1f1;">Developed By <strong>DW INNOVATION PVT. LTD.</strong></span>
+  </div>
+
+  <style>
+    /* Grid layout */
+    .footer-grid {
+      max-width:1400px; 
+      margin:auto; 
+      display:grid; 
+      grid-template-columns: 1.2fr 1fr 0.8fr; 
+      gap:50px; 
+      padding:70px 20px 50px; 
+      position:relative; 
+      z-index:1; 
+      align-items:start;
+    }
+
+    /* Fix spacing */
+    .footer-contact {
+      text-align:left; 
+      margin-left:140px;
+    }
+    .footer-socials {
+      text-align:right;
+    }
+
+    /* General link hover */
+    #footer a {
+      color: #444;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    #footer a:hover {
+      color: #ff7b00 !important;
+      padding-left: 3px;
+    }
+
+    /* Social icons */
+    #footer .socials .social-icon {
+      color:#444;
+      transition:all 0.3s ease;
+    }
+    #footer .socials .social-icon:hover {
+      color:#07d67a !important;
+      transform:scale(1.25) rotate(8deg);
+    }
+
+    /* Responsive */
+    @media(max-width:1000px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align:center !important;
+        gap:30px;
+      }
+      .footer-contact {
+        margin-left:0 !important;
+        text-align:center !important;
+      }
+      .footer-socials {
+        text-align:center !important;
+      }
+      .footer-socials .socials {
+        justify-content:center !important;
+      }
+      .footer-grid img {
+        height:150px;
+      }
+    }
+
+    @media(max-width:600px) {
+      .footer-grid {
+        padding:50px 15px 30px;
+      }
+      .footer-grid img {
+        height:120px;
+      }
+      .socials {
+        font-size:26px !important;
+        gap:12px;
+      }
+    }
+  </style>
+
+</footer>
+  <!-- ================= SCRIPTS ================= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.min.js"></script>
+  <script>
+    // Hero Section Entrance Animation
+    function loadingAnimation() {
+      let tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      tl.from("nav", { y: -100, opacity: 0, filter: "blur(10px)", duration: 1.2, ease: "expo.out" })
+        .from("#page1 h1 span", { opacity: 0, y: 80, rotationX: 90, stagger: 0.05, duration: 1.2, ease: "back.out(1.8)" }, "-=0.6")
+        .from("#page1 p", { y: 60, opacity: 0, scale: 0.95, duration: 1 }, "-=0.8");
+    }
+   
+    function heroParallax() {
+      gsap.to("#page1 h1", { scrollTrigger: { trigger: "#page1", scroller: "#main", start: "top top", end: "bottom top", scrub: true }, y: 120, opacity: 0.6, ease: "none" });
+      gsap.to("#page1 p", { scrollTrigger: { trigger: "#page1", scroller: "#main", start: "top center", end: "bottom top", scrub: true }, y: 80, opacity: 0.4, ease: "none" });
+    }
+    
+
+    // Run animations
+    loadingAnimation(); glowPulse(); floatParticles(); heroParallax();
+  </script>
+
+
+
+<!-- GSAP Animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Animate headings
+  gsap.from("#about-us h2, #about-us h3", {
+    scrollTrigger: { trigger: "#about-us", start: "top 80%" },
+    y: 60, opacity: 0, duration: 1, stagger: 0.3, ease: "power3.out"
+  });
+
+  // Animate paragraphs + lists
+  gsap.from("#about-us p, #about-us ul li", {
+    scrollTrigger: { trigger: "#about-us", start: "top 85%" },
+    y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: "power3.out"
+  });
+
+  // Image animation
+  gsap.from("#about-us img", {
+    scrollTrigger: { trigger: "#about-us", start: "top 75%" },
+    scale: 0.8, opacity: 0, duration: 1.2, ease: "back.out(1.7)"
+  });
+
+  // Floating pulse effect
+  gsap.to("#about-us img", {
+    y: -15,
+    repeat: -1,
+    yoyo: true,
+    duration: 3,
+    ease: "sine.inOut"
+  });
+
+</script>
+
+
+
+</body>
+</html>

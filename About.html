@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aquagreen TECH SOLUTIONS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rajdhani:wght@300;400;500;600;700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Saira:ital,wght@0,100..900;1,100..900&family=Story+Script&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f9f9f9 0%, #e8f7ef 50%, #f0faff 100%);
+  }
+
+  /* ================= NAVBAR ================= */
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 0px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+    z-index: 1000;
+  }
+
+  .navbar.scrolled {
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 25%, #00CFFF 60%, #6CC04A 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid rgba(0, 207, 255, 0.6);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    transition: all 0.5s ease-in-out;
+  }
+
+  .nav-links li,
+  .dropdown-menu li,
+  .sub-dropdown-menu li {
+    list-style: none;
+  }
+
+  .logo img {
+    height: 100px;
+  }
+
+  .menu-toggle {
+    display: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-links li {
+    position: relative;
+  }
+
+  .nav-links > li > a {
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links > li > a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #00CFFF, #6CC04A);
+    transition: width 0.3s ease-in-out;
+  }
+
+  .nav-links > li > a:hover {
+    color: #ff7b00;
+  }
+
+  .nav-links > li > a:hover::after {
+    width: 100%;
+  }
+
+  /* ================= DESKTOP DROPDOWNS ================= */
+  .dropdown-menu,
+  .sub-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    background: #fff;
+    min-width: 200px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    flex-direction: column;
+    z-index: 1000;
+  }
+
+  .dropdown-menu a,
+  .sub-dropdown-menu a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .dropdown-menu a:hover,
+  .sub-dropdown-menu a:hover {
+    background: #ff7b00;
+    color: white;
+  }
+
+  .nav-links li:hover > .dropdown-menu {
+    display: flex;
+  }
+
+  .sub-dropdown:hover > .sub-dropdown-menu {
+    display: flex;
+    top: 0;
+    left: 100%;
+  }
+
+  .arrow {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+  }
+
+  .arrow.rotate {
+    transform: rotate(180deg);
+  }
+
+  /* ================= MOBILE VIEW ================= */
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 15px 20px;
+      background: rgba(0, 0, 0, 0.95);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Logo scales */
+    .logo img {
+      height: 60px;
+      max-width: 160px;
+    }
+
+    /* Hamburger menu */
+    .menu-toggle {
+      display: block;
+      font-size: 28px;
+      color: #fff;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    /* Sidebar Nav */
+    .nav-links {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      height: 100vh;
+      width: 260px;
+      background: #111;
+      flex-direction: column;
+      padding: 80px 20px;
+      transition: left 0.3s ease-in-out;
+      overflow-y: auto;
+    }
+
+    .nav-links.active {
+      left: 0;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    /* Sidebar Links */
+    .nav-links > li {
+      width: 100%;
+    }
+
+    .nav-links > li > a {
+      color: #fff;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Sidebar Dropdown (Mobile) */
+    .dropdown-menu {
+      background: #1a1a1a;
+      margin: 5px 0 10px 0;
+      border-radius: 6px;
+      padding: 6px 0;
+      display: none;
+      flex-direction: column;
+    }
+
+    .dropdown-menu a {
+      color: #ddd;
+      font-size: 15px;
+      padding: 12px 18px;
+      display: block;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: normal;   /* allow wrapping */
+      word-break: break-word; /* break long words */
+      line-height: 1.4em;
+    }
+
+    .dropdown-menu a:hover {
+      background: #262626;
+      color: #ffcc00;
+    }
+
+    .dropdown-menu.show {
+      display: flex !important;
+    }
+
+    /* Arrow improvements */
+    .arrow {
+      font-size: 12px;
+      margin-left: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .arrow.rotate {
+      transform: rotate(180deg);
+    }
+
+    /* Mobile-only extra links */
+    .mobile-only {
+      display: block;
+    }
+
+    .mobile-only a {
+      color: #ffcc00;
+      font-weight: bold;
+    }
+  }
+
+  /* ================= RESPONSIVE SWITCH ================= */
+  .navbar-desktop { display: flex; }
+  .navbar-mobile { display: none; }
+
+  @media (max-width: 768px) {
+    .navbar-desktop { display: none; }
+    .navbar-mobile { display: flex; }
+  }
+</style>
+
+</head>
+<body>
+
+  <!-- Navbar -->
+<!-- DESKTOP NAVBAR -->
+<!-- DESKTOP NAVBAR -->
+<nav class="navbar navbar-desktop" id="navbarDesktop">
+  <a href="index.html" class="logo">
+    <img src="images/LOGO_02.png" alt="Aquagreen Logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">HOME</a></li>
+   <li><a href="About.html" style="color:#ff7b00;">ABOUT US</a></li>
+
+    <!-- Products -->
+    <li class="dropdown">
+      <a href="PRODUCT.html">PRODUCTS</a>
+      <ul class="dropdown-menu">
+     
+        <li><a href="STP.html">Sewage Treatment Plants (STP)</a></li>
+        <li><a href="ETP.html">Effluent Treatment Plants (ETP)</a></li>
+        <li><a href="CETP.html">Common Effluent Treatment Plants (CETP)</a></li>
+        <li><a href="RO.html">Reverse Osmosis (RO)</a></li>
+        <li><a href="MEE.html">Multiple Effect Evaporators (MEE)</a></li>
+        <li><a href="ZLD.html">Zero Liquid Discharge Systems (ZLD)</a></li>
+        <li><a href="Softnres.html">Softeners Plant</a></li>
+        <li><a href="DM.html">Demineralization Plants (DM)</a></li>
+        <li><a href="Ozonw_SyS.html">Ozone System</a></li>
+        <li><a href="UF.html">Ultrafiltration System (UF)</a></li>
+        <li><a href="DAF.html">Dissolved Air Flotation Unit (DAF)</a></li>
+        <li><a href="Clasifier.html">Primary & Secondary Clarifier</a></li>
+        <li><a href="Wet.html">Wet Fume Scrubber</a></li>
+        <li><a href="OCEMS.html">Online Continuous Effluent Monitoring System(OCEMS)</a></li>
+      </ul>
+    </li>
+
+    <!-- Services -->
+    <li class="dropdown">
+      <a href="Services.html">SERVICES</a>
+      <ul class="dropdown-menu">
+        <li><a href="AMC.html">AMC Services/ Operation & Maintenance Services</a></li>
+        <li><a href="Env_Monitoring.html">Environmental Monitoring</a></li>
+        <li><a href="ENv_Managment.html">Environmental Management</a></li>
+        <li><a href="EPR.html">EPR Registration</a></li>
+        <li><a href="CGWA.html">NOC from CGWA</a></li>
+        <li><a href="MPCB.html">MPCB Consent Management</a></li>
+        <li><a href="CHEmical.html">Chemicals Supply</a></li>
+      </ul>
+    </li>
+
+    <li><a href="Our_Work.html">PROJETCS</a></li>
+         <li><a href="Gallery.html">OUR CULTURE</a></li>
+    <li><a href="Career.html">CAREER</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- MOBILE NAVBAR -->
+<nav class="navbar navbar-mobile" id="navbarMobile">
+  <a href="index.html" class="logo">
+    <img src="images/LOGO_02.png" alt="Aquagreen Logo">
+  </a>
+  <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="About.html">ABOUT US</a></li>
+
+    <!-- Mobile Products -->
+    <li class="dropdown">
+      <a href="#" class="dropdown-toggle">
+        PRODUCTS <span class="arrow">▼</span>
+      </a>
+      <ul class="dropdown-menu">
+        <li><a href="STP.html">Sewage Treatment Plants (STP)</a></li>
+        <li><a href="ETP.html">Effluent Treatment Plants (ETP)</a></li>
+        <li><a href="CETP.html">Common Effluent Treatment Plants (CETP)</a></li>
+        <li><a href="RO.html">Reverse Osmosis (RO)</a></li>
+        <li><a href="MEE.html">Multiple Effect Evaporators (MEE)</a></li>
+        <li><a href="ZLD.html">Zero Liquid Discharge Systems (ZLD)</a></li>
+        <li><a href="Softnres.html">Softeners Plant</a></li>
+        <li><a href="DM.html">Demineralization Plants (DM)</a></li>
+        <li><a href="Ozonw_SyS.html">Ozone System</a></li>
+        <li><a href="UF.html">Ultrafiltration System (UF)</a></li>
+        <li><a href="DAF.html">Dissolved Air Flotation Unit (DAF)</a></li>
+        <li><a href="Clasifier.html">Primary & Secondary Clarifier</a></li>
+        <li><a href="Wet.html">Wet Fume Scrubber</a></li>
+        <li><a href="OCEMS.html">Online Continuous Effluent Monitoring System(OCEMS)</a></li>
+        <!-- All Products Button -->
+               <li><a href="PRODUCT.html" style="font-weight:bold; color:#ff7b00;">All Products →</a></li>
+      </ul>
+    </li>
+
+    <!-- Mobile Services -->
+    <li class="dropdown">
+      <a href="#" class="dropdown-toggle">
+        SERVICES <span class="arrow">▼</span>
+      </a>
+      <ul class="dropdown-menu">
+        <li><a href="AMC.html">AMC Services/ Operation & Maintenance Services</a></li>
+        <li><a href="Env_Monitoring.html">Environmental Monitoring</a></li>
+        <li><a href="ENv_Managment.html">Environmental Management</a></li>
+        <li><a href="EPR.html">EPR Registration</a></li>
+        <li><a href="CGWA.html">NOC from CGWA</a></li>
+        <li><a href="MPCB.html">MPCB Consent Management</a></li>
+        <li><a href="CHEmical.html">Chemicals Supply</a></li>
+        <li><a href="Services.html" style="font-weight:bold; color:#ff7b00;">All Services →</a></li>
+      </ul>
+    </li>
+
+    <li><a href="Our_Work.html">PROJETCS</a></li>
+         <li><a href="Gallery.html">OUR CULTURE</a></li>
+    <li><a href="Career.html">CAREER</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+
+<div class="overlay" id="overlay"></div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const overlay = document.getElementById('overlay');
+
+const navbarDesktop = document.getElementById('navbarDesktop');
+const navbarMobile = document.getElementById('navbarMobile');
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbarDesktop?.classList.add('scrolled');
+    navbarMobile?.classList.add('scrolled');
+  } else {
+    navbarDesktop?.classList.remove('scrolled');
+    navbarMobile?.classList.remove('scrolled');
+  }
+});
+
+    // Mobile menu toggle
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      overlay.classList.toggle('show');
+    });
+
+    overlay.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      overlay.classList.remove('show');
+      closeAllMenus();
+    });
+
+    // Dropdown toggle
+    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          const menu = toggle.nextElementSibling;
+          const arrow = toggle.querySelector('.arrow');
+          menu.classList.toggle('show');
+          arrow.classList.toggle('rotate');
+          closeOthers(menu, '.dropdown-menu');
+        }
+      });
+    });
+
+    // Sub-dropdown toggle
+    document.querySelectorAll('.sub-dropdown > a').forEach(sub => {
+      sub.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          const subMenu = sub.nextElementSibling;
+          subMenu.classList.toggle('show');
+          closeOthers(subMenu, '.sub-dropdown-menu');
+        }
+      });
+    });
+
+    function closeOthers(current, selector) {
+      document.querySelectorAll(selector).forEach(menu => {
+        if (menu !== current) menu.classList.remove('show');
+      });
+      document.querySelectorAll('.arrow').forEach(arrow => {
+        if (!arrow.closest(selector).classList.contains('show')) {
+          arrow.classList.remove('rotate');
+        }
+      });
+    }
+
+    function closeAllMenus() {
+      document.querySelectorAll('.dropdown-menu, .sub-dropdown-menu').forEach(menu => {
+        menu.classList.remove('show');
+      });
+      document.querySelectorAll('.arrow').forEach(arrow => {
+        arrow.classList.remove('rotate');
+      });
+    }
+
+    // Close sidebar after clicking a link
+    document.querySelectorAll('.nav-links > li > a:not(.dropdown-toggle)').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          navLinks.classList.remove('active');
+          overlay.classList.remove('show');
+          closeAllMenus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+<section id="about-hero">
+  <!-- Background Image with Blur -->
+  <img src="images/HERO_444.jpg" alt="About Background" class="about-bg">
+
+  <!-- Overlay -->
+  <div class="about-overlay"></div>
+
+  <!-- Hero Content -->
+  <div class="about-hero-content">
+    <h1>
+      <!-- Optional Heading -->
+    </h1>
+    <p>
+      At Aquagreen Tech Solutions, we have been actively serving the environmental sector since 2018. With a strong commitment to advancing environmental sustainability, we deliver innovative, cost-effective, and compliant solutions across a broad spectrum of environmental services—including water and wastewater treatment, energy management, water audits, industrial fabrication, supply of specialized water & wastewater treatment chemicals and Legal Environmental Consultancy Services.
+      <br><br>
+      Our environmental consultancy services are designed to help clients meet regulatory requirements, improve operational efficiency, and minimize their environmental impact. Through a combination of technical expertise, sustainable practices, and client-focused strategies, we aim to be a trusted partner in building a cleaner and more resilient future.
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Base Section */
+  #about-hero {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  /* Background */
+  #about-hero .about-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: blur(5px);
+    transform: scale(1.05);
+    z-index: 0;
+  }
+
+  /* Overlay */
+  #about-hero .about-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1;
+  }
+
+  /* Content */
+  .about-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    color: #fff;
+  }
+
+  .about-hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #0BA34E, #07d67a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .about-hero-content p {
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.8;
+    color: #f1f1f1;
+  }
+
+  /* Tablet */
+  @media (max-width: 992px) {
+    #about-hero { height: auto; padding: 60px 20px; }
+    .about-hero-content h1 { font-size: 2.4rem; }
+    .about-hero-content p { font-size: 1rem; line-height: 1.7; }
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    #about-hero { height: auto; padding: 40px 15px; }
+    .about-hero-content h1 { font-size: 2rem; margin-bottom: 15px; }
+    .about-hero-content p { font-size: 0.95rem; line-height: 1.6; }
+  }
+
+  /* Extra Small */
+  @media (max-width: 400px) {
+    .about-hero-content h1 { font-size: 1.6rem; }
+    .about-hero-content p { font-size: 0.9rem; }
+  }
+</style>
+
+
+
+<!-- About Us Section -->
+<section id="about-us" 
+ style="position:relative;
+         background: linear-gradient(135deg, #e6f2ff 0%, #f9f9f9 100%), 
+                    url('https://www.transparenttextures.com/patterns/cubes.png'); 
+         background-repeat: repeat;
+         font-family:'Poppins', sans-serif; 
+         padding:120px 20px; 
+         overflow:hidden; 
+         margin-top:0; 
+         color:#333;">
+
+  <!-- Left Watermark -->
+  <img src="images/TESTIMONIAL__00111.png" class="bg-watermark left-mark">
+
+  <!-- Right Watermark -->
+  <img src="images/ACHIVE_PHOTO.png" class="bg-watermark right-mark">
+
+  <div style="max-width:1200px; margin:auto; text-align:center;">
+
+    <!-- Section Title -->
+    <h2 style="font-family: 'Times New Roman', Times, serif;
+           font-size:3rem; 
+           font-weight:bold; 
+           color:#374b95 ; 
+           position:relative; 
+           display:inline-block; 
+           letter-spacing:1px;">
+  ABOUT US
+      <!-- <span style="position:absolute; 
+                   bottom:-12px; 
+                   left:50%; 
+                   transform:translateX(-50%); 
+                   width:90%; 
+                   height:5px; 
+                   background:linear-gradient(90deg,#6CC04A,#B6FF40); 
+                   border-radius:4px;"></span> -->
+    </h2>
+
+    <!-- Paragraph -->
+    <p style="font-size:1.2rem; line-height:1.9; max-width:950px; margin:25px auto 50px; font-family: 'Epunda Slab', sans-serif;">
+      At <strong style="color:#f16136;">Aquagreen Tech Solutions</strong>, we believe in building a sustainable tomorrow.  
+      With our slogan <strong style="color:#405482;">“Reduce • Recycle • Reuse”</strong>,  
+      we promote responsible and eco-friendly practices to safeguard natural resources for future generations.  
+      <br><br>
+      <span style="display:inline-block; font-style:italic; font-weight:600; color:#1C2A5B; margin-top:10px;">
+        ...because we care for you!
+      </span>
+    </p>
+<!-- Mission & Vision Section -->
+<div class="mission-vision-wrapper">
+  
+  <!-- Mission -->
+  <div class="mission-card">
+    <h3>Our Mission</h3>
+    <p>
+      At <strong style="color:#f16136 ;">Aquagreen Tech Solutions</strong>, our mission is to promote environmental stewardship by delivering 
+      innovative, sustainable, and compliant solutions in water and wastewater treatment, energy management, and environmental consulting.  
+      We strive to support our clients in achieving operational efficiency, regulatory compliance, and long-term environmental responsibility through  
+      <strong style="color:#405482;">expert guidance, advanced technologies, and continuous improvement</strong>.  
+      <br><br>
+      With a customer-first approach, we are dedicated to creating eco-friendly solutions that ensure resource efficiency, environmental protection, 
+  and long-term value creation for industries and communities.
+    </p>
+    
+  </div>
+
+  <!-- Vision -->
+  <div class="vision-card">
+    <h3>Our Vision</h3>
+    <p>
+      At <strong style="color:#f16136 ;">Aquagreen Tech Solutions</strong>, our vision is to become a trusted global leader in environmental consultancy by pioneering sustainable technologies and integrated solutions that address the world's most pressing environmental challenges.  
+      <br><br>
+      We envision a future where industries operate responsibly, natural resources are managed efficiently, and environmental impact is minimized through  
+      <strong style="color:#405482;">innovation, collaboration, and science-driven decision-making</strong>.  
+      <br><br>
+      We aspire to be the partner of choice for organizations seeking to achieve environmental compliance, enhance operational sustainability, and contribute meaningfully to a greener, more resilient planet for future generations.
+    </p>
+    
+  </div>
+
+</div>
+
+<!-- Extra CSS -->
+<style>
+.mission-vision-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  margin: 50px auto 80px;
+  max-width: 1100px;
+  padding: 0 20px;
+}
+
+/* Mission & Vision Cards */
+.mission-card, .vision-card {
+  background: linear-gradient(135deg, #ffffff, #f4faff);
+  border-radius: 16px;
+  padding: 35px 30px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  transition: all 0.4s ease;
+  text-align: left;
+  border-left: 6px solid #6CC04A;
+  animation: fadeUp 1s ease-out;
+}
+
+.mission-card:hover, .vision-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 16px 35px rgba(0,0,0,0.25);
+  background: #fff;
+}
+
+.mission-card h3, .vision-card h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #374b95 ;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.mission-card p, .vision-card p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+/* 🌍 Responsive Tweaks */
+@media (max-width: 992px) {
+  .mission-card, .vision-card {
+    padding: 28px 24px;
+  }
+  .mission-card h3, .vision-card h3 {
+    font-size: 1.6rem;
+  }
+  .mission-card p, .vision-card p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 600px) {
+  .mission-vision-wrapper {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin: 30px auto 50px;
+    padding: 0 15px;
+  }
+  .mission-card, .vision-card {
+    padding: 22px 18px;
+  }
+  .mission-card h3, .vision-card h3 {
+    font-size: 1.4rem;
+  }
+  .mission-card p, .vision-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+}
+</style>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:40px; margin-bottom:70px;">
+      
+      <!-- Recognitions Card -->
+      <div class="card" onclick="openGallery()" style="background:linear-gradient(135deg, #6CC04A, #8DC63F); cursor:pointer;">
+        <h3>Recognitions</h3>
+        <p>Our solutions have been recognized by top industries and clients for innovation, sustainability, and measurable impact.</p>
+      </div>
+
+      <!-- Industries Card -->
+      <div class="card" onclick="openIndustryModal()" 
+           style="background:linear-gradient(135deg, #00CFFF, #007ACC); cursor:pointer;">
+        <h3>Industries We Serve</h3>
+        <p>From manufacturing to municipal services, we deliver tailored solutions across diverse industries worldwide.</p>
+      </div>
+
+      <!-- Commitment Card -->
+      <div class="card" style="background:linear-gradient(135deg, #3A8E3D, #6CC04A);">
+        <h3>Commitment</h3>
+        <p>We are committed to sustainability, excellence, and creating a cleaner, greener tomorrow for generations to come.</p>
+      </div>
+    </div>
+
+    <!-- Industries Modal -->
+    <div id="industriesModal" class="industry-modal">
+      <div class="industry-modal-content">
+        <span class="close" onclick="closeIndustryModal()">&times;</span>
+        <h2 style="color:#374b95 ; text-align: center; font-family: 'Times New Roman', Times, serif; margin-bottom:15px;">Industries We Serve</h2>
+    <ul class="industry-list">
+      <li>Food & Beverages</li>
+      <li>Textile Industry</li>
+     <li>Pharmaceuticals</li>
+
+      <li>Coal and Mining</li>
+  <li>Residential and Commercial</li>
+  <li>Civil Construction</li>
+      <li>Automobile</li>
+      <li>Electronics</li>
+     <li>Dairy Industry</li>
+
+      <li>Oil & Gas</li>
+      <li>Power & Energy</li>
+      <li>Steel & Metals</li>
+      <li>Mining</li>
+      <li>Agriculture</li>
+     <li>IT Industries</li>
+      <li>Hospitals</li>
+      <li>Hotels & Hospitality</li>
+      <li>Housing Societies</li>
+      <li>Paper & Pulp</li>
+    
+      <li>Plastic Industry</li>
+      <li>Logistics & Warehousing</li>
+      <li>Education Institutions</li>
+      <li>Retail & Shopping Malls</li>
+      <li>Traders & Distributors</li>
+      <li>Manufacturing Industries</li>
+    </ul>
+      </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal" class="gallery-modal">
+      <span onclick="closeGallery()" class="gallery-close">&times;</span>
+      <div class="gallery-container">
+        <img src="images/CERTIFICATE_01.png" alt="Certificate 1">
+        <img src="images/CERTIFICATE_02.png" alt="Certificate 2">
+        <img src="images/CERTIFICATE_03.png" alt="Certificate 3">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CSS -->
+<style>
+/* Watermarks */
+.bg-watermark {
+  position: absolute;
+  opacity: 0.7;
+  z-index: 1;
+  pointer-events: none;
+  max-width: 400px;
+}
+.left-mark { top: 5%; left: 0; }
+.right-mark { bottom: 5%; right: 0; }
+@media (max-width:768px) {
+  .bg-watermark { max-width: 150px; opacity: 0.05; }
+}
+
+/* Cards */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(40px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.card {
+  color:#fff;
+  padding:35px 28px;
+  border-radius:16px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.25);
+  transition: all 0.4s ease;
+  text-align:left;
+  animation:fadeUp 1s ease-out;
+}
+.card h3 { font-size:1.8rem; font-weight:700; margin-bottom:12px; font-family: 'Times New Roman', Times, serif; }
+.card p { font-size:1rem; line-height:1.6; opacity:0.95; }
+.card:hover {
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 14px 35px rgba(0,0,0,0.35);
+}
+
+/* Industry Modal */
+.industry-modal {
+  display:none;
+  position:fixed;
+  z-index:9999;
+  inset:0;
+  background:rgba(0,0,0,0.8);
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.industry-modal-content {
+  background:#fff;
+  color:#222;
+  border-radius:15px;
+  max-width:700px;
+  width:90%;
+  padding:30px;
+  position:relative;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  animation:fadeIn 0.4s ease;
+  text-align:left;
+  max-height:80vh;
+  overflow-y:auto;
+}
+.close {
+  position:absolute;
+  right:20px;
+  top:15px;
+  font-size:32px;
+  cursor:pointer;
+  color:#555;
+}
+.industry-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;
+  margin-top:20px;
+  list-style:none;
+  padding:0;
+}
+.industry-list li {
+  background:#f4faff;
+  padding:10px 15px;
+  border-radius:8px;
+  font-size:1rem;
+  transition:background 0.3s ease,color 0.3s ease;
+}
+.industry-list li:hover {
+  background:#00CFFF;
+  color:#fff;
+}
+@keyframes fadeIn {
+  from {opacity:0; transform:scale(0.9);}
+  to {opacity:1; transform:scale(1);}
+}
+/* Gallery Modal (Desktop stays same) */
+.gallery-modal {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.9);
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  box-sizing:border-box;
+  overflow-y:auto;
+}
+
+.gallery-close {
+  position:absolute;
+  top:15px; right:25px;
+  font-size:40px;
+  color:#fff;
+  cursor:pointer;
+}
+
+.gallery-container {
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+  max-width:1000px;
+  margin:auto;
+}
+
+.gallery-container img {
+  max-width:30%;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.3);
+  transition:transform 0.3s ease;
+}
+
+.gallery-container img:hover { transform:scale(1.05); }
+
+/* 📱 Mobile Redesign */
+/* 📱 Mobile Redesign (Single Column) */
+@media (max-width: 768px) {
+  .gallery-container {
+    display: flex;
+    flex-direction: column;   /* stack vertically */
+    align-items: center;      /* center images */
+    gap: 18px;                /* space between images */
+    width: 100%;
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .gallery-container img {
+    width: 58%;              /* almost full width */
+    max-width: 450px;        /* keeps images from getting too wide */
+    height: auto;            /* keeps aspect ratio */
+    border-radius: 12px;
+    margin: 0 auto;          /* center horizontally */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  }
+
+  .gallery-close {
+    font-size: 32px;
+    top: 12px;
+    right: 15px;
+  }
+}
+
+
+
+</style>
+
+<!-- JS -->
+<script>
+function openIndustryModal() {
+  document.getElementById('industriesModal').style.display = "flex";
+}
+function closeIndustryModal() {
+  document.getElementById('industriesModal').style.display = "none";
+}
+function openGallery() {
+  document.getElementById('galleryModal').style.display = "flex";
+}
+function closeGallery() {
+  document.getElementById('galleryModal').style.display = "none";
+}
+window.onclick = function(event) {
+  let industryModal = document.getElementById('industriesModal');
+  let galleryModal = document.getElementById('galleryModal');
+  if (event.target === industryModal) closeIndustryModal();
+  if (event.target === galleryModal) closeGallery();
+}
+</script>
+
+
+<section id="certificates" 
+style="position:relative; 
+       background: linear-gradient(135deg, #e6f2ff 0%, #f9f9f9 100%), 
+                  url('https://www.transparenttextures.com/patterns/cubes.png'); 
+       background-repeat: repeat;
+       background-size: auto;
+       color:#000; 
+       font-family:'Poppins', sans-serif; 
+       padding:100px 20px; 
+       text-align:center;">
+
+  <!-- Background Image (Watermark) -->
+  <img src="images/BACKGROUND___0044-removebg-preview.png" 
+       alt="Certificates Background" 
+       style="position:absolute; top:65%; left:50%; transform:translate(-50%, -50%);
+              width:100%; opacity:0.5; z-index:0; pointer-events:none;">
+
+  <div style="max-width:1200px;margin:auto; position:relative; z-index:2;">
+
+    <!-- Section Title -->
+    <h2 style="text-align:center; 
+               font-family: 'Times New Roman', Times, serif;
+               font-size:3rem; 
+               font-weight:bold; 
+               color:#374b95 ;  
+               margin-bottom:70px; 
+               letter-spacing:1px;
+               position:relative;
+              ">
+      OUR CERTIFICATES
+    </h2>
+
+    <!-- Certificates Grid -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:30px;">
+
+      <!-- Certificate 1 -->
+      <div class="certificate-card" onclick="openModal('images/CERTIFICATE_01.png')">
+          <img src="images/CERTIFICATE_01.png" alt="ISO 9001:2015 Certificate">
+          <p>ISO 9001:2015 – Quality Management System Certification</p>
+      </div>
+
+      <!-- Certificate 2 -->
+      <div class="certificate-card" onclick="openModal('images/CERTIFICATE_02.png')">
+          <img src="images/CERTIFICATE_02.png" alt="ISO 45001:2018 Certificate">
+          <p>ISO 45001:2018 – Occupational Health & Safety Management System Certification</p>
+      </div>
+
+      <!-- Certificate 3 -->
+      <div class="certificate-card" onclick="openModal('images/CERTIFICATE_03.png')">
+          <img src="images/CERTIFICATE_03.png" alt="Udyam Registration Certificate">
+          <p>Udyam Registration Certificate – Ministry of MSME (Government of India)</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="certModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:9999;">
+    <span onclick="closeModal()" style="position:absolute; top:20px; right:30px; font-size:30px; color:#fff; cursor:pointer;">&times;</span>
+    <img id="modalImg" src="" style="max-width:90%; max-height:90%; border-radius:12px; box-shadow:0 0 20px rgba(0,0,0,0.5);">
+  </div>
+
+  <!-- Styles -->
+  <style>
+  .certificate-card {
+    position: relative;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+
+  .certificate-card img {
+    width: 100%;
+    height: 540px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  /* Hover zoom effect */
+  .certificate-card:hover img {
+    transform: scale(1.05);
+  }
+
+  /* Hidden title initially */
+  .certificate-card p {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 15px;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    font-size: 1rem;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  /* Show on hover */
+  .certificate-card:hover p {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  </style>
+
+  <!-- Script -->
+  <script>
+  function openModal(imgSrc) {
+    document.getElementById("certModal").style.display = "flex";
+    document.getElementById("modalImg").src = imgSrc;
+  }
+  function closeModal() {
+    document.getElementById("certModal").style.display = "none";
+  }
+  </script>
+
+</section>
+
+
+<script>
+function openModal(src){
+  document.getElementById('modalImg').src = src;
+  document.getElementById('certModal').style.display = 'flex';
+}
+function closeModal(){
+  document.getElementById('certModal').style.display = 'none';
+}
+</script>
+
+
+
+
+
+<!-- Floating Contact Section -->
+<div class="floating-contact">
+  
+  <!-- Contact Button + Text Wrapper -->
+  <div class="contact-btn-wrapper">
+    <div class="vertical-text">Get in Touch</div>
+    <a href="contact.html" class="float-btn contact">
+      <i class="fas fa-info"></i>
+    </a>
+  </div>
+
+  <!-- WhatsApp Icon -->
+  <a href="https://wa.me/9766878070" target="_blank" class="float-btn whatsapp">
+    <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" alt="WhatsApp">
+  </a>
+
+</div>
+
+<!-- CSS -->
+<style>
+  .floating-contact {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 9999;
+  }
+
+  .contact-btn-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Vertical Text */
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px; /* place above button */
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 1px;
+  opacity: 1; /* ✅ Always visible */
+
+  /* ✅ White background styling */
+  background: #fff;
+  padding: 6px 4px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+  /* Common Button Style */
+  .float-btn {
+    background: #25D366;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: white; 
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .float-btn img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .float-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Contact Icon Different Color */
+  .float-btn.contact {
+    background:#F24D29 ;
+  }
+
+  /* ✅ Change <i> icon color to orange */
+  .float-btn.contact i {
+    color: white;
+  }
+</style>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer" style="background: linear-gradient(135deg, #e8fdf3, #f7fff9, #d6fdea); color:#333; font-family:'Poppins', sans-serif; position:relative; overflow:hidden;">
+
+  <!-- Decorative Overlay -->
+  <div style="position:absolute; inset:0; background:radial-gradient(circle at top left, rgba(7,214,122,0.12), transparent 60%), radial-gradient(circle at bottom right, rgba(11,163,78,0.12), transparent 60%); z-index:0;"></div>
+
+  <!-- Top Section -->
+  <div class="footer-grid">
+
+    <!-- Logo + About -->
+    <div>
+      <img src="images/LOGO_02.png" alt="Aquagreen Logo" style="height:200px; margin-bottom:20px; max-width:100%;">
+      <p style="line-height:1.8; font-size:15px; color:#444; text-align:justify;">
+        At <strong>Aquagreen Tech Solutions</strong>, we are committed to advancing environmental sustainability by delivering innovative, cost-effective, and compliant solutions across water and wastewater treatment, pollution control board certification, energy management, water audits, industrial fabrication, and the provision of specialized water treatment chemicals.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-contact">
+      <h3 style="font-size:24px; font-family: 'Times New Roman', Times, serif; margin-bottom:18px; color:#f16136; letter-spacing:0.5px;">Contact Us</h3>
+      <p style="line-height:1.9; font-size:15px; color:#444; margin:0;">
+        <strong>Office Address:</strong><br>
+        Office No. 171, Jai Ganesh Vision B Wing, Akurdi, Pune 411035<br><br>
+        <strong>Registered Address:</strong><br>
+        A201, Renuka Gulmohar 2, B/H City One Mall, Morwadi, Pimpri Pune-411018<br><br>
+        <strong>Phone:</strong> 9766878070 / 7276368070<br>
+        <strong>Email:</strong> <a href="mailto:aquagreentechs@gmail.com" style="color:#0BA34E; text-decoration:none;">aquagreentechs@gmail.com</a>
+      </p>
+    </div>
+
+    <!-- Socials -->
+    <div class="footer-socials">
+      <h3 style="font-size:24px; font-family: 'Times New Roman', Times, serif; margin-bottom:18px; color:#f16136; letter-spacing:0.5px;">Follow Us</h3>
+      <div class="socials" style="display:flex; gap:18px; font-size:30px; justify-content:flex-end; align-items:center;">
+        <a href="#" class="social-icon"><i class="ri-facebook-circle-fill"></i></a>
+        <a href="#" class="social-icon"><i class="ri-linkedin-box-fill"></i></a>
+        <a href="https://www.instagram.com/aquagreen_tech_solutions/?igsh=a2k2c2l1cmtvajVw&utm_source=qr#" class="social-icon"><i class="ri-instagram-fill"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div style="text-align:center; padding:18px 20px; font-size:14px; color:#fff; background:linear-gradient(90deg,#6CC04A,#00CFFF,#3A8E3D); position:relative; z-index:1;">
+    © <script>document.write(new Date().getFullYear());</script> Aquagreen Tech Solutions. All Rights Reserved.<br>
+    <span style="font-size:13px; color:#f1f1f1;">Developed By <strong>DW INNOVATION PVT. LTD.</strong></span>
+  </div>
+
+  <style>
+    /* Grid layout */
+    .footer-grid {
+      max-width:1400px; 
+      margin:auto; 
+      display:grid; 
+      grid-template-columns: 1.2fr 1fr 0.8fr; 
+      gap:50px; 
+      padding:70px 20px 50px; 
+      position:relative; 
+      z-index:1; 
+      align-items:start;
+    }
+
+    /* Fix spacing */
+    .footer-contact {
+      text-align:left; 
+      margin-left:140px;
+    }
+    .footer-socials {
+      text-align:right;
+    }
+
+    /* General link hover */
+    #footer a {
+      color: #444;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    #footer a:hover {
+      color: #ff7b00 !important;
+      padding-left: 3px;
+    }
+
+    /* Social icons */
+    #footer .socials .social-icon {
+      color:#444;
+      transition:all 0.3s ease;
+    }
+    #footer .socials .social-icon:hover {
+      color:#07d67a !important;
+      transform:scale(1.25) rotate(8deg);
+    }
+
+    /* Responsive */
+    @media(max-width:1000px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align:center !important;
+        gap:30px;
+      }
+      .footer-contact {
+        margin-left:0 !important;
+        text-align:center !important;
+      }
+      .footer-socials {
+        text-align:center !important;
+      }
+      .footer-socials .socials {
+        justify-content:center !important;
+      }
+      .footer-grid img {
+        height:150px;
+      }
+    }
+
+    @media(max-width:600px) {
+      .footer-grid {
+        padding:50px 15px 30px;
+      }
+      .footer-grid img {
+        height:120px;
+      }
+      .socials {
+        font-size:26px !important;
+        gap:12px;
+      }
+    }
+  </style>
+
+</footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.min.js"></script>
+  <script>
+    // Hero Section Entrance Animation
+    function loadingAnimation() {
+      let tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      tl.from("nav", { y: -100, opacity: 0, filter: "blur(10px)", duration: 1.2, ease: "expo.out" })
+        .from("#page1 h1 span", { opacity: 0, y: 80, rotationX: 90, stagger: 0.05, duration: 1.2, ease: "back.out(1.8)" }, "-=0.6")
+        .from("#page1 p", { y: 60, opacity: 0, scale: 0.95, duration: 1 }, "-=0.8");
+    }
+   
+    function heroParallax() {
+      gsap.to("#page1 h1", { scrollTrigger: { trigger: "#page1", scroller: "#main", start: "top top", end: "bottom top", scrub: true }, y: 120, opacity: 0.6, ease: "none" });
+      gsap.to("#page1 p", { scrollTrigger: { trigger: "#page1", scroller: "#main", start: "top center", end: "bottom top", scrub: true }, y: 80, opacity: 0.4, ease: "none" });
+    }
+    
+
+    // Run animations
+    loadingAnimation(); glowPulse(); floatParticles(); heroParallax();
+  </script>
+
+
+
+<!-- GSAP Animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Animate headings
+  gsap.from("#about-us h2, #about-us h3", {
+    scrollTrigger: { trigger: "#about-us", start: "top 80%" },
+    y: 60, opacity: 0, duration: 1, stagger: 0.3, ease: "power3.out"
+  });
+
+  // Animate paragraphs + lists
+  gsap.from("#about-us p, #about-us ul li", {
+    scrollTrigger: { trigger: "#about-us", start: "top 85%" },
+    y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: "power3.out"
+  });
+
+  // Image animation
+  gsap.from("#about-us img", {
+    scrollTrigger: { trigger: "#about-us", start: "top 75%" },
+    scale: 0.8, opacity: 0, duration: 1.2, ease: "back.out(1.7)"
+  });
+
+  // Floating pulse effect
+  gsap.to("#about-us img", {
+    y: -15,
+    repeat: -1,
+    yoyo: true,
+    duration: 3,
+    ease: "sine.inOut"
+  });
+
+
+</script>
+
+
+
+</body>
+</html>

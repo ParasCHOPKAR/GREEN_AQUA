@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aquagreen TECH SOLUTIONS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+ background:linear-gradient(135deg, #e6f9ff 0%, #f9f9f9 100%);
+  }
+
+  /* ================= NAVBAR ================= */
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 0px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+    z-index: 1000;
+  }
+
+  .navbar.scrolled {
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 25%, #00CFFF 60%, #6CC04A 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid rgba(0, 207, 255, 0.6);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    transition: all 0.5s ease-in-out;
+  }
+
+  .nav-links li,
+  .dropdown-menu li,
+  .sub-dropdown-menu li {
+    list-style: none;
+  }
+
+  .logo img {
+    height: 100px;
+  }
+
+  .menu-toggle {
+    display: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-links li {
+    position: relative;
+  }
+
+  .nav-links > li > a {
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #444;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links > li > a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #00CFFF, #6CC04A);
+    transition: width 0.3s ease-in-out;
+  }
+
+  .nav-links > li > a:hover {
+    color: #ff7b00;
+  }
+
+  .nav-links > li > a:hover::after {
+    width: 100%;
+  }
+
+  /* ================= DESKTOP DROPDOWNS ================= */
+  .dropdown-menu,
+  .sub-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    background: #fff;
+    min-width: 200px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    flex-direction: column;
+    z-index: 1000;
+  }
+
+  .dropdown-menu a,
+  .sub-dropdown-menu a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .dropdown-menu a:hover,
+  .sub-dropdown-menu a:hover {
+    background: #ff7b00;
+    color: white;
+  }
+
+  .nav-links li:hover > .dropdown-menu {
+    display: flex;
+  }
+
+  .sub-dropdown:hover > .sub-dropdown-menu {
+    display: flex;
+    top: 0;
+    left: 100%;
+  }
+
+  .arrow {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+  }
+
+  .arrow.rotate {
+    transform: rotate(180deg);
+  }
+
+  /* ================= MOBILE VIEW ================= */
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 15px 20px;
+      background: rgba(0, 0, 0, 0.95);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Logo scales */
+    .logo img {
+      height: 60px;
+      max-width: 160px;
+    }
+
+    /* Hamburger menu */
+    .menu-toggle {
+      display: block;
+      font-size: 28px;
+      color: #fff;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    /* Sidebar Nav */
+    .nav-links {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      height: 100vh;
+      width: 260px;
+      background: #111;
+      flex-direction: column;
+      padding: 80px 20px;
+      transition: left 0.3s ease-in-out;
+      overflow-y: auto;
+    }
+
+    .nav-links.active {
+      left: 0;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    /* Sidebar Links */
+    .nav-links > li {
+      width: 100%;
+    }
+
+    .nav-links > li > a {
+      color: #fff;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Sidebar Dropdown (Mobile) */
+    .dropdown-menu {
+      background: #1a1a1a;
+      margin: 5px 0 10px 0;
+      border-radius: 6px;
+      padding: 6px 0;
+      display: none;
+      flex-direction: column;
+    }
+
+    .dropdown-menu a {
+      color: #ddd;
+      font-size: 15px;
+      padding: 12px 18px;
+      display: block;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: normal;   /* allow wrapping */
+      word-break: break-word; /* break long words */
+      line-height: 1.4em;
+    }
+
+    .dropdown-menu a:hover {
+      background: #262626;
+      color: #ffcc00;
+    }
+
+    .dropdown-menu.show {
+      display: flex !important;
+    }
+
+    /* Arrow improvements */
+    .arrow {
+      font-size: 12px;
+      margin-left: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .arrow.rotate {
+      transform: rotate(180deg);
+    }
+
+    /* Mobile-only extra links */
+    .mobile-only {
+      display: block;
+    }
+
+    .mobile-only a {
+      color: #ffcc00;
+      font-weight: bold;
+    }
+  }
+
+  /* ================= RESPONSIVE SWITCH ================= */
+  .navbar-desktop { display: flex; }
+  .navbar-mobile { display: none; }
+
+  @media (max-width: 768px) {
+    .navbar-desktop { display: none; }
+    .navbar-mobile { display: flex; }
+  }
+</style>
+
+</head>
+<body>
+
+  <!-- Navbar -->
+<!-- DESKTOP NAVBAR -->
+<!-- DESKTOP NAVBAR -->
+<nav class="navbar navbar-desktop" id="navbarDesktop">
+  <a href="index.html" class="logo">
+    <img src="images/LOGO_02.png" alt="Aquagreen Logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="About.html">ABOUT US</a></li>
+
+    <!-- Products -->
+    <li class="dropdown">
+<a href="PRODUCT.html" style="color:#ff7b00;">PRODUCTS</a>
+
+      <ul class="dropdown-menu">
+     
+        <li><a href="STP.html">Sewage Treatment Plants (STP)</a></li>
+        <li><a href="ETP.html">Effluent Treatment Plants (ETP)</a></li>
+        <li><a href="CETP.html">Common Effluent Treatment Plants (CETP)</a></li>
+        <li><a href="RO.html">Reverse Osmosis (RO)</a></li>
+        <li><a href="MEE.html">Multiple Effect Evaporators (MEE)</a></li>
+        <li><a href="ZLD.html">Zero Liquid Discharge Systems (ZLD)</a></li>
+        <li><a href="Softnres.html">Softeners Plant</a></li>
+        <li><a href="DM.html">Demineralization Plants (DM)</a></li>
+        <li><a href="Ozonw_SyS.html">Ozone System</a></li>
+        <li><a href="UF.html">Ultrafiltration System (UF)</a></li>
+        <li><a href="DAF.html">Dissolved Air Flotation Unit (DAF)</a></li>
+        <li><a href="Clasifier.html">Primary & Secondary Clarifier</a></li>
+        <li><a href="Wet.html">Wet Fume Scrubber</a></li>
+        <li><a href="OCEMS.html">Online Continuous Effluent Monitoring System(OCEMS)</a></li>
+      </ul>
+    </li>
+
+    <!-- Services -->
+    <li class="dropdown">
+      <a href="Services.html">SERVICES</a>
+      <ul class="dropdown-menu">
+        <li><a href="AMC.html">AMC Services/ Operation & Maintenance Services</a></li>
+        <li><a href="Env_Monitoring.html">Environmental Monitoring</a></li>
+        <li><a href="ENv_Managment.html">Environmental Management</a></li>
+        <li><a href="EPR.html">EPR Registration</a></li>
+        <li><a href="CGWA.html">NOC from CGWA</a></li>
+        <li><a href="MPCB.html">MPCB Consent Management</a></li>
+        <li><a href="CHEmical.html">Chemicals Supply</a></li>
+      </ul>
+    </li>
+
+    <li><a href="Our_Work.html">PROJETCS</a></li>
+         <li><a href="Gallery.html">OUR CULTURE</a></li>
+    <li><a href="Career.html">CAREER</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- MOBILE NAVBAR -->
+<nav class="navbar navbar-mobile" id="navbarMobile">
+  <a href="index.html" class="logo">
+    <img src="images/LOGO_02.png" alt="Aquagreen Logo">
+  </a>
+  <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="About.html">ABOUT US</a></li>
+
+    <!-- Mobile Products -->
+    <li class="dropdown">
+      <a href="#" class="dropdown-toggle">
+        PRODUCTS <span class="arrow">▼</span>
+      </a>
+      <ul class="dropdown-menu">
+        <li><a href="STP.html">Sewage Treatment Plants (STP)</a></li>
+        <li><a href="ETP.html">Effluent Treatment Plants (ETP)</a></li>
+        <li><a href="CETP.html">Common Effluent Treatment Plants (CETP)</a></li>
+        <li><a href="RO.html">Reverse Osmosis (RO)</a></li>
+        <li><a href="MEE.html">Multiple Effect Evaporators (MEE)</a></li>
+        <li><a href="ZLD.html">Zero Liquid Discharge Systems (ZLD)</a></li>
+        <li><a href="Softnres.html">Softeners Plant</a></li>
+        <li><a href="DM.html">Demineralization Plants (DM)</a></li>
+        <li><a href="Ozonw_SyS.html">Ozone System</a></li>
+        <li><a href="UF.html">Ultrafiltration System (UF)</a></li>
+        <li><a href="DAF.html">Dissolved Air Flotation Unit (DAF)</a></li>
+        <li><a href="Clasifier.html">Primary & Secondary Clarifier</a></li>
+        <li><a href="Wet.html">Wet Fume Scrubber</a></li>
+        <li><a href="OCEMS.html">Online Continuous Effluent Monitoring System(OCEMS)</a></li>
+        <!-- All Products Button -->
+               <li><a href="PRODUCT.html" style="font-weight:bold; color:#ff7b00;">All Products →</a></li>
+      </ul>
+    </li>
+
+    <!-- Mobile Services -->
+    <li class="dropdown">
+      <a href="#" class="dropdown-toggle">
+        SERVICES <span class="arrow">▼</span>
+      </a>
+      <ul class="dropdown-menu">
+        <li><a href="AMC.html">AMC Services/ Operation & Maintenance Services</a></li>
+        <li><a href="Env_Monitoring.html">Environmental Monitoring</a></li>
+        <li><a href="ENv_Managment.html">Environmental Management</a></li>
+        <li><a href="EPR.html">EPR Registration</a></li>
+        <li><a href="CGWA.html">NOC from CGWA</a></li>
+        <li><a href="MPCB.html">MPCB Consent Management</a></li>
+        <li><a href="CHEmical.html">Chemicals Supply</a></li>
+        <li><a href="Services.html" style="font-weight:bold; color:#ff7b00;">All Services →</a></li>
+      </ul>
+    </li>
+
+    <li><a href="Our_Work.html">PROJETCS</a></li>
+         <li><a href="Gallery.html">OUR CULTURE</a></li>
+    <li><a href="Career.html">CAREER</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+
+<div class="overlay" id="overlay"></div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const overlay = document.getElementById('overlay');
+
+const navbarDesktop = document.getElementById('navbarDesktop');
+const navbarMobile = document.getElementById('navbarMobile');
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbarDesktop?.classList.add('scrolled');
+    navbarMobile?.classList.add('scrolled');
+  } else {
+    navbarDesktop?.classList.remove('scrolled');
+    navbarMobile?.classList.remove('scrolled');
+  }
+});
+
+    // Mobile menu toggle
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      overlay.classList.toggle('show');
+    });
+
+    overlay.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      overlay.classList.remove('show');
+      closeAllMenus();
+    });
+
+    // Dropdown toggle
+    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          const menu = toggle.nextElementSibling;
+          const arrow = toggle.querySelector('.arrow');
+          menu.classList.toggle('show');
+          arrow.classList.toggle('rotate');
+          closeOthers(menu, '.dropdown-menu');
+        }
+      });
+    });
+
+    // Sub-dropdown toggle
+    document.querySelectorAll('.sub-dropdown > a').forEach(sub => {
+      sub.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          const subMenu = sub.nextElementSibling;
+          subMenu.classList.toggle('show');
+          closeOthers(subMenu, '.sub-dropdown-menu');
+        }
+      });
+    });
+
+    function closeOthers(current, selector) {
+      document.querySelectorAll(selector).forEach(menu => {
+        if (menu !== current) menu.classList.remove('show');
+      });
+      document.querySelectorAll('.arrow').forEach(arrow => {
+        if (!arrow.closest(selector).classList.contains('show')) {
+          arrow.classList.remove('rotate');
+        }
+      });
+    }
+
+    function closeAllMenus() {
+      document.querySelectorAll('.dropdown-menu, .sub-dropdown-menu').forEach(menu => {
+        menu.classList.remove('show');
+      });
+      document.querySelectorAll('.arrow').forEach(arrow => {
+        arrow.classList.remove('rotate');
+      });
+    }
+
+    // Close sidebar after clicking a link
+    document.querySelectorAll('.nav-links > li > a:not(.dropdown-toggle)').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          navLinks.classList.remove('active');
+          overlay.classList.remove('show');
+          closeAllMenus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+<!-- 🌊 Sewage Treatment Plant Section (All in One) -->
+<section id="stp-all" style="padding:100px 20px;margin-top: 70px; background:linear-gradient(135deg, #e6f9ff 0%, #f9f9f9 100%); font-family:'Poppins', sans-serif; overflow:hidden;">
+  <div class="stp-container" style="max-width:1200px; margin:auto; display:flex; flex-wrap:wrap; gap:40px;">
+    
+<!-- Intro Content -->
+<!-- STP Section Wrapper -->
+<!-- STP Section Wrapper -->
+<div class="stp-container" style="display:flex; flex-wrap:wrap; gap:40px; align-items:flex-start; margin-bottom:60px;">
+
+  <!-- Intro Content -->
+  <div class="stp-content" style="flex:1; min-width:320px;" data-aos="fade-right">
+    <h2 class="stp-heading" style="font-size:2.8rem; font-weight:700; color:#374b95 ; font-family: 'Times New Roman', Times, serif; margin-bottom:20px;">Sewage Treatment Plant (STP)</h2>
+
+    <!-- Working Principle -->
+    <h3 style="font-size:1.3rem; font-weight:600; color:black; margin-bottom:10px;">Working Principle</h3>
+    <p style="font-size:1rem; color:#555; line-height:1.8; margin-bottom:20px;">
+      Sewage Treatment Plants operate on the principle of removing contaminants from wastewater through physical, 
+      chemical, and biological processes. The raw sewage first undergoes primary treatment (screening & sedimentation), 
+      followed by biological treatment (microbial degradation of organic matter), and finally tertiary treatment 
+      (filtration, disinfection, and polishing) to ensure safe discharge or reuse.
+    </p>
+
+    <!-- Technology -->
+    <h3 style="font-size:1.3rem; font-weight:600; color:black; margin-bottom:10px;">Technologies We Offer</h3>
+    <ul class="stp-list" style="list-style:none; padding:0; margin:0; font-size:1rem; line-height:1.8; color:#444;">
+      <li><span>&#10003;</span> Activated Sludge Process (ASP)</li>
+      <li><span>&#10003;</span> Moving Bed Biofilm Reactor (MBBR)</li>
+      <li><span>&#10003;</span> Membrane Bio Reactor (MBR)</li>
+      <li><span>&#10003;</span> Electro Coagulation System</li>
+      <li><span>&#10003;</span> Sequential Batch Reactor (SBR)</li>
+      <li><span>&#10003;</span> Rotating Biological Contactor (RBC)</li>
+    </ul>
+
+    <!-- Products/Components -->
+    <h3 style="font-size:1.3rem; font-weight:600; color:black; margin:20px 0 10px;">Products & Components Used</h3>
+    <ul style="list-style:none; padding:0; margin:0; font-size:1rem; line-height:1.8; color:#444;">
+      <li><span>&#10003;</span> Screens, Grit Chambers, and Clarifiers</li>
+      <li><span>&#10003;</span> Aeration Tanks and Diffused Aeration Systems</li>
+      <li><span>&#10003;</span> Pumps, Blowers, and Agitators</li>
+      <li><span>&#10003;</span> Membranes and Bio-carriers</li>
+      <li><span>&#10003;</span> Disinfection Units (UV, Chlorination, Ozonation)</li>
+      <li><span>&#10003;</span> Sludge Handling Equipment (Dryers, Thickeners, Centrifuges)</li>
+      <li><span>&#10003;</span> Control Panels and Automation Systems</li>
+    </ul>
+
+    <!-- Applications -->
+    <h3 style="font-size:1.3rem; font-weight:600; color:black; margin:20px 0 10px;">Applications</h3>
+    <p style="font-size:1rem; color:#555; line-height:1.8;">
+      ✔ Residential complexes & housing societies <br>
+      ✔ Hotels, resorts & hospitals <br>
+      ✔ Educational institutions & commercial buildings <br>
+      ✔ Industrial estates & factories <br>
+      ✔ Municipal corporations & urban projects <br>
+      ✔ IT parks & corporate campuses
+    </p>
+
+    <!-- Key Features -->
+    <h3 style="font-size:1.3rem; font-weight:600; color:black; margin:20px 0 10px;">Key Features & Benefits</h3>
+    <p class="stp-points" style="color:#555; font-size:1rem; line-height:1.8;">
+      &#10003; Advanced multi-stage treatment process for comprehensive wastewater purification.<br>
+      &#10003; High-quality effluent suitable for discharge or safe reuse (gardening, flushing, cooling towers).<br>
+      &#10003; Compact and modular design, adaptable to varying capacity requirements.<br>
+      &#10003; Energy-efficient operation, minimizing environmental impact.<br>
+      &#10003; User-friendly interface with remote monitoring and control capabilities.<br>
+      &#10003; Compliance with stringent environmental regulations and CPCB norms.<br>
+      &#10003; Robust construction for long-term reliability and low maintenance.<br>
+      &#10003; Customizable solutions to meet specific project needs.
+    </p>
+
+    <!-- Operation Flow -->
+    <h3 style="font-size:1.3rem; font-weight:600; color: black; margin:20px 0 10px;">Operation Flow</h3>
+    <p style="font-size:1rem; color:#383838; line-height:1.8;">
+      <strong>Inlet → Screening → Primary Clarification → Aeration → Secondary Clarification → Filtration → Disinfection → Sludge Treatment → Outlet</strong>
+    </p>
+  </div>
+
+  <!-- Images Column -->
+  <div class="stp-image" style="flex:1; min-width:300px; text-align:center; display:grid; gap:20px;" data-aos="fade-left">
+    <img src="images/STP__001.jpg" alt="Sewage Treatment Plant" 
+         style="width:100%; max-width:450px; border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.1);" />
+    
+    <img src="images/STP___002.jpg" alt="STP Process Flow Diagram" 
+         style="width:100%; max-width:450px; border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.1);" />
+
+    <img src="images/STP____000333.jpg" alt="STP 3D Model" 
+         style="width:100%; max-width:450px; border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.1);" />
+  </div>
+</div>
+
+
+
+  <!-- ✅ STP Techniques Zigzag Layout -->
+<div class="stp-technologies" style="margin-top:100px; font-family:'Poppins', sans-serif;">
+
+  <!-- MBBR -->
+<div class="tech-box" style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:40px; margin-bottom:80px;">
+  <!-- Text Content -->
+  <div class="tech-text" style="flex:1; min-width:320px;" data-aos="fade-right">
+    
+    <h2 style="font-size:2.5rem; font-family: 'Times New Roman', Times, serif; color:#374b95 ; margin-bottom:15px;">Moving Bed Biofilm Reactor (MBBR)</h2>
+
+    <!-- Working Principle -->
+    <h4 style="color:black;">Working Principle</h4>
+    <p>
+      MBBR is a biological wastewater treatment process that utilizes free-floating biofilm carriers 
+      made of high-density polyethylene (HDPE). These carriers provide a large surface area for microorganisms 
+      to attach and grow, creating a biofilm that breaks down organic matter and pollutants in the wastewater.
+      The constant mixing in the aeration tank ensures optimal oxygen transfer and prevents clogging.
+    </p>
+
+    <!-- Technology & Process -->
+    <h4 style="color:black;">Technology & Process</h4>
+    <p>
+      Wastewater flows through an aeration tank containing thousands of biofilm carriers. Diffused aeration 
+      supplies oxygen while ensuring continuous movement of carriers. The biofilm absorbs organic pollutants, 
+      reducing Biological Oxygen Demand (BOD), Chemical Oxygen Demand (COD), and Total Suspended Solids (TSS). 
+      The treated water then passes to a clarifier for solid-liquid separation before final disinfection.
+    </p>
+
+    <!-- Design Variations -->
+    <h4 style="color:black;">Design Variations</h4>
+    <ul style="list-style:none; padding-left:0; color:#444;">
+      <li>✔ <b>Aerobic MBBR</b> – Uses aeration for organic matter degradation.</li>
+      <li>✔ <b>Anoxic MBBR</b> – Removes nitrogen compounds through denitrification.</li>
+      <li>✔ <b>Hybrid MBBR</b> – Combines suspended and attached growth for higher efficiency.</li>
+    </ul>
+
+    <!-- Key Features -->
+    <h4 style="color:black;">Key Features & Benefits</h4>
+    <ul style="list-style:none; padding-left:0; color:#444;">
+      <li>✔ Compact design requiring 30–40% less space than conventional ASP.</li>
+      <li>✔ Handles high organic loading and shock loads effectively.</li>
+      <li>✔ No backwashing or frequent maintenance of media.</li>
+      <li>✔ Low sludge generation compared to conventional systems.</li>
+      <li>✔ Can be retrofitted into existing ASP tanks to enhance performance.</li>
+      <li>✔ Energy-efficient operation with high treatment stability.</li>
+      <li>✔ Media has a life span of 15+ years with minimal replacement needs.</li>
+    </ul>
+
+    <!-- Performance Data -->
+    <h4 style="color:black;">Performance Standards</h4>
+    <p>
+      ✔ BOD Removal Efficiency: 85–95% <br>
+      ✔ COD Removal Efficiency: 75–90% <br>
+      ✔ TSS Removal: 80–95% <br>
+      ✔ Effluent Quality: < 10 mg/L BOD (suitable for gardening, flushing, cooling towers) <br>
+      ✔ Designed as per CPCB/PCB discharge norms.
+    </p>
+
+    <!-- Applications -->
+    <h4 style="color:black;">Applications</h4>
+    <p>
+      ✔ Residential complexes and gated communities <br>
+      ✔ Hotels, resorts, and hospitals <br>
+      ✔ Food processing, breweries, and dairy industries <br>
+      ✔ Industrial effluent treatment (textiles, pharma, chemicals) <br>
+      ✔ Municipal sewage plants and decentralized STPs
+    </p>
+
+    <!-- Comparison -->
+    <h4 style="color:black;">Advantages over Conventional ASP</h4>
+    <p>
+      MBBR requires less land area, has higher treatment stability under load variations, 
+      and generates less sludge compared to Activated Sludge Process (ASP). It is also easier 
+      to expand or retrofit, making it ideal for upgrading existing plants.
+    </p>
+
+    <!-- Maintenance -->
+    <h4 style="color:black;">Operation & Maintenance</h4>
+    <p>
+      MBBR systems are semi-automated and require minimal manpower. Routine O&M includes:
+      blower inspection, DO monitoring, periodic sludge removal, and simple media checks. 
+      The modular design ensures easy maintenance without major downtime.
+    </p>
+  </div>
+
+  <!-- Image -->
+<div class="tech-img" style="flex:1; min-width:300px; text-align:center;" data-aos="fade-left">
+  <!-- First Image -->
+  <img src="images/MBBR.jpg" alt="MBBR Technology" 
+       style="width:100%; max-width:450px; border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.15); margin-bottom:20px;" />
+  <p style="font-size:0.9rem; color:#555; margin-top:-10px; margin-bottom:20px;">
+    Example: MBBR tank with diffused aeration and HDPE biofilm carriers
+  </p>
+
+  <!-- Second Image -->
+  <img src="images/MBBR__02.jpg" alt="MBBR Process Flow" 
+       style="width:100%; max-width:450px; border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.15);" />
+  <p style="font-size:0.9rem; color:#555; margin-top:10px;">
+    Process Flow: Wastewater treatment using biofilm carriers in MBBR
+  </p>
+</div>
+
+</div>
+
+
+  <!-- MBR -->
+  <div class="tech-box reverse" style="display:flex; flex-wrap:wrap; align-items:center; gap:40px; margin-bottom:80px; flex-direction:row-reverse;">
+    <div class="tech-text" style="flex:1; min-width:320px;" data-aos="fade-left">
+      <h2 style="font-size:2.5rem; font-family: 'Times New Roman', Times, serif; color:#374b95 ; margin-bottom:15px;">Membrane Bio Reactor (MBR)</h2>
+      <h4 style="color:black;">Working Principle</h4>
+      <p>MBR combines biological treatment with membrane filtration, producing crystal-clear, pathogen-free water for reuse.</p>
+
+      <h4 style="color:black;">Technology & Process</h4>
+      <p>Biological degradation occurs in aeration tanks, followed by membrane filtration that separates treated effluent from biomass.</p>
+
+      <h4 style="color:black;">Key Features & Benefits</h4>
+      <ul style="list-style:none; padding-left:0; color:#444;">
+        <li>✔ Produces high-quality effluent (near drinking standard)</li>
+        <li>✔ Compact footprint</li>
+        <li>✔ Consistent effluent under fluctuating loads</li>
+        <li>✔ Reduced sludge generation</li>
+        <li>✔ Easy automation and SCADA integration</li>
+      </ul>
+
+      <h4 style="color:black;">Applications</h4>
+      <p>High-rise buildings, IT parks, hospitals, hotels, industrial reuse.</p>
+    </div>
+    <div class="tech-img" style="flex:1; min-width:300px; text-align:center;" data-aos="fade-right">
+      <img src="images/MBR__01.webp" alt="MBR Technology" style="width:100%; max-width:420px; border-radius:15px; box-shadow:0 8px 18px rgba(0,0,0,0.1);" />
+    </div>
+  </div>
+
+  <!-- SBR -->
+  <div class="tech-box" style="display:flex; flex-wrap:wrap; align-items:center; gap:40px; margin-bottom:80px;">
+    <div class="tech-text" style="flex:1; min-width:320px;" data-aos="fade-right">
+      <h2 style="font-size:2.5rem; font-family: 'Times New Roman', Times, serif; color:#374b95 ; margin-bottom:15px;">Sequential Batch Reactor (SBR)</h2>
+      <h4 style="color:black;">Working Principle</h4>
+      <p>SBR treats wastewater in batches through fill, aeration, settling, decanting, and sludge removal stages in one tank.</p>
+
+      <h4 style="color:black;">Technology & Process</h4>
+      <p>Automated cycles handle aeration, settling, and decanting, ensuring high efficiency and nutrient removal.</p>
+
+      <h4 style="color:black;">Key Features & Benefits</h4>
+      <ul style="list-style:none; padding-left:0; color:#444;">
+        <li>✔ Flexible operation for varying loads</li>
+        <li>✔ Excellent nutrient removal</li>
+        <li>✔ Automated cycle operation</li>
+        <li>✔ Compact footprint</li>
+        <li>✔ High-quality effluent for reuse</li>
+      </ul>
+
+      <h4 style="color:black;">Applications</h4>
+      <p>Municipalities, townships, food & beverage industries, industrial estates.</p>
+    </div>
+    <div class="tech-img" style="flex:1; min-width:300px; text-align:center;" data-aos="fade-left">
+      <img src="images/SBR__01.jpg" alt="SBR Technology" style="width:100%; max-width:420px; border-radius:15px; box-shadow:0 8px 18px rgba(0,0,0,0.1);" />
+    </div>
+  </div>
+
+  <!-- RBC -->
+  <div class="tech-box reverse" style="display:flex; flex-wrap:wrap; align-items:center; gap:40px; margin-bottom:80px; flex-direction:row-reverse;">
+    <div class="tech-text" style="flex:1; min-width:320px;" data-aos="fade-left">
+      <h2 style="font-size:2.5rem; font-family: 'Times New Roman', Times, serif; color:#374b95 ; margin-bottom:15px;">Rotating Biological Contactor (RBC)</h2>
+      <h4 style="color:black;">Working Principle</h4>
+      <p>RBC uses large rotating discs partially submerged in wastewater. Biofilm on discs degrades organic pollutants as they rotate.</p>
+
+      <h4 style="color:black;">Technology & Process</h4>
+      <p>As discs rotate, microorganisms receive oxygen naturally and break down pollutants effectively.</p>
+
+      <h4 style="color:black;">Key Features & Benefits</h4>
+      <ul style="list-style:none; padding-left:0; color:#444;">
+        <li>✔ Low energy consumption</li>
+        <li>✔ Simple & reliable design</li>
+        <li>✔ Low sludge generation</li>
+        <li>✔ Compact footprint</li>
+        <li>✔ Long service life, minimal maintenance</li>
+      </ul>
+
+      <h4 style="color:black;">Applications</h4>
+      <p>Small to medium residential complexes, hospitals, hotels, decentralized STPs.</p>
+    </div>
+    <div class="tech-img" style="flex:1; min-width:300px; text-align:center;" data-aos="fade-right">
+      <img src="images/RBC__001.png" alt="RBC Technology" style="width:100%; max-width:420px; border-radius:15px; box-shadow:0 8px 18px rgba(0,0,0,0.1);" />
+    </div>
+  </div>
+
+  <!-- ASP -->
+  <div class="tech-box" style="display:flex; flex-wrap:wrap; align-items:center; gap:40px; margin-bottom:80px;">
+    <div class="tech-text" style="flex:1; min-width:320px;" data-aos="fade-right">
+      <h2 style="font-size:2.5rem;font-family: 'Times New Roman', Times, serif; color:#374b95 ; margin-bottom:15px;">Activated Sludge Process (ASP)</h2>
+      <h4 style="color:black;">Working Principle</h4>
+      <p>ASP uses microorganisms in aeration tanks to metabolize pollutants. Oxygen is supplied to sustain microbial activity.</p>
+
+      <h4 style="color:black;">Technology & Process</h4>
+      <p>Wastewater enters aeration tanks → aeration provides oxygen → microorganisms decompose organics → clarifiers separate effluent and sludge.</p>
+
+      <h4 style="color:black;">Key Features & Benefits</h4>
+      <ul style="list-style:none; padding-left:0; color:#444;">
+        <li>✔ Effective BOD & COD removal</li>
+        <li>✔ Flexible design for any capacity</li>
+        <li>✔ Stabilized sludge production</li>
+        <li>✔ Supports nutrient removal</li>
+        <li>✔ Complies with environmental standards</li>
+      </ul>
+
+      <h4 style="color:black;">Applications</h4>
+      <p>Municipal STPs, industrial effluents, residential and commercial projects.</p>
+    </div>
+    <div class="tech-img" style="flex:1; min-width:300px; text-align:center;" data-aos="fade-left">
+      <img src="images/ASO__001.jpg" alt="ASP Technology" style="width:100%; max-width:420px; border-radius:15px; box-shadow:0 8px 18px rgba(0,0,0,0.1);" />
+    </div>
+  </div>
+
+  <!-- EC -->
+<div class="tech-box reverse" style="display:flex; flex-wrap:wrap; align-items:center; gap:40px; margin-bottom:80px; flex-direction:row-reverse;">
+  <div class="tech-text" style="flex:1; min-width:320px;" data-aos="fade-left">
+    <h2 style="font-size:2.5rem; font-family: 'Times New Roman', Times, serif; color:#374b95 ; margin-bottom:15px;">Electro Coagulation (EC) System</h2>
+    
+    <h4 style="color:black;">Working Principle</h4>
+    <p>
+      Electro Coagulation (EC) treats wastewater by applying a direct electric current through sacrificial electrodes (usually aluminum or iron). 
+      The electric current causes the anode to release metal ions into the water, which neutralize the charges of suspended particles, colloids, and emulsified oils. 
+      These destabilized contaminants aggregate to form micro-flocs. Simultaneously, hydrogen bubbles generated at the cathode help lift these flocs to the surface, 
+      forming larger aggregates that can be easily removed by sedimentation, flotation, or filtration. This process reduces turbidity, color, and chemical oxygen demand (COD) effectively.
+    </p>
+    <p>
+      Key reactions include:
+      <ul style="list-style:none; padding-left:0; color:#444;">
+        <li>• Oxidation at the anode: Metal → Metal ions + electrons</li>
+        <li>• Reduction at the cathode: 2H2O + 2e⁻ → H2↑ + 2OH⁻</li>
+        <li>• Formation of metal hydroxide flocs: Metal ions + OH⁻ → Metal(OH)n (floc)</li>
+      </ul>
+      These flocs trap pollutants, heavy metals, oils, and dyes, which then settle or float for removal.
+    </p>
+
+    <h4 style="color:black;">Technology & Process</h4>
+    <p>
+      Wastewater passes through EC reactors containing parallel plate electrodes. The electric field destabilizes colloidal particles, emulsified oils, and dissolved metals. 
+      Flocs form rapidly and either settle at the bottom or float to the surface aided by hydrogen bubbles. 
+      The clarified effluent is collected at the outlet while the compact sludge is removed periodically for disposal or further treatment.
+    </p>
+
+    <h4 style="color:black;">Key Features & Benefits</h4>
+    <ul style="list-style:none; padding-left:0; color:#444;">
+      <li>✔ Removes heavy metals, oils & dyes</li>
+      <li>✔ Minimal chemical usage</li>
+      <li>✔ Generates compact sludge</li>
+      <li>✔ Eco-friendly & energy-efficient</li>
+      <li>✔ Easy retrofit & integration</li>
+    </ul>
+
+    <h4 style="color:black;">Applications</h4>
+    <p>
+      Industrial effluents (textile, pharma, plating, food), oil & grease wastewater, municipal polishing, and wastewater containing colloids, dyes, or heavy metals.
+    </p>
+  </div>
+
+  <div class="tech-img" style="flex:1; min-width:300px; text-align:center;" data-aos="fade-right">
+    <img src="images/Waste_water_treatment_with_electrocoagulation.jpg" alt="Electro Coagulation Technology" style="width:100%; max-width:420px; border-radius:15px; box-shadow:0 8px 18px rgba(0,0,0,0.1);" />
+  </div>
+</div>
+
+</div>
+  <!-- ✅ Phytorid Technology -->
+  <div class="tech-box" style="display:flex; flex-wrap:wrap; align-items:center; gap:40px; margin-bottom:80px;">
+    <div class="tech-text" style="flex:1; min-width:320px;" data-aos="fade-right">
+      <h2 style="font-size:2.5rem; font-family: 'Times New Roman', Times, serif; color:#374b95 ; margin-bottom:15px;">Phytorid Technology</h2>
+
+      <h4 style="color:black;">Working Principle</h4>
+      <p>
+        Phytorid is a nature-based wastewater treatment technology developed by NEERI (National Environmental Engineering Research Institute). 
+        It uses specially designed constructed wetlands with specific plants that treat sewage through natural processes like sedimentation, 
+        filtration, adsorption, and biodegradation. Microorganisms in the plant root zone enhance pollutant removal.
+      </p>
+
+      <h4 style="color:black;">Technology & Process</h4>
+      <p>
+        Sewage passes through an engineered wetland bed filled with gravel, stones, and sand. 
+        Selected plant species (reeds, cattails, grasses) absorb nutrients while microorganisms 
+        degrade organic matter. The process combines physical, chemical, and biological treatment 
+        to produce high-quality effluent suitable for non-potable reuse.
+      </p>
+
+      <h4 style="color:black;">Key Features & Benefits</h4>
+      <ul style="list-style:none; padding-left:0; color:#444;">
+        <li>✔ 100% natural, eco-friendly process</li>
+        <li>✔ Very low energy consumption</li>
+        <li>✔ Minimal O&M – no skilled manpower needed</li>
+        <li>✔ Aesthetic green landscape appearance</li>
+        <li>✔ No chemicals required</li>
+        <li>✔ Robust and long-term sustainable</li>
+      </ul>
+
+      <h4 style="color:black;">Applications</h4>
+      <p>
+        ✔ Residential colonies and housing societies <br>
+        ✔ Institutions (schools, colleges, hospitals) <br>
+        ✔ Small towns and decentralized sewage treatment <br>
+        ✔ Industrial wastewater polishing <br>
+        ✔ Parks, resorts, and eco-friendly projects
+      </p>
+
+      <h4 style="color:black;">Performance Standards</h4>
+      <p>
+        ✔ BOD Removal Efficiency: 85–90% <br>
+        ✔ COD Reduction: 75–85% <br>
+        ✔ TSS Removal: 85–90% <br>
+        ✔ Nutrient Removal (N & P): 60–70% <br>
+        ✔ Odor-free, clear effluent as per CPCB norms
+      </p>
+    </div>
+
+    <div class="tech-img" style="flex:1; min-width:300px; text-align:center;" data-aos="fade-left">
+      <img src="images/Phytorid_Technology_01.JPG" alt="Phytorid Technology" 
+           style="width:100%; max-width:420px; border-radius:15px; box-shadow:0 8px 18px rgba(0,0,0,0.1); margin-bottom:20px;" />
+      <p style="font-size:0.9rem; color:#555; margin-top:-10px; margin-bottom:20px;">
+        Example: Constructed wetland bed with selected plant species
+      </p>
+
+      <img src="images/Phytorid_Technology_02.jpg" alt="Phytorid Process Flow" 
+           style="width:100%; max-width:420px; border-radius:15px; box-shadow:0 8px 18px rgba(0,0,0,0.1);" />
+      <p style="font-size:0.9rem; color:#555; margin-top:10px;">
+        Process Flow: Phytorid system treating wastewater naturally
+      </p>
+    </div>
+  </div>
+
+
+</section>
+
+<!-- ✅ CSS -->
+<style>
+.stp-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+}
+.stp-content { flex: 1; min-width: 300px; }
+.stp-heading { font-size: 2.5rem; font-weight: 700; color:#007ACC; border-left:6px solid #F24D29; padding-left:15px; }
+.stp-subtitle { font-size: 1.1rem; margin:15px 0; }
+.stp-list { list-style:none; padding:0; }
+.stp-list li { margin-bottom:10px; color:#444; }
+.stp-list span { color:#F24D29; font-weight:bold; }
+.stp-points { margin-top:15px; line-height:1.7; font-size:1rem; color:#333; }
+.stp-image img { width:100%; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.15); }
+
+/* Techniques */
+.techniques { max-width:1200px; margin:80px auto; display:flex; flex-direction:column; gap:80px; }
+.tech-box { display:flex; flex-wrap:wrap; align-items:center; gap:40px; }
+.tech-box.reverse { flex-direction:row-reverse; }
+.tech-text { flex:1; min-width:300px; }
+.tech-text h3 { font-size:2rem; font-weight:700; color:#007ACC; border-left:5px solid #F24D29; padding-left:15px; margin-bottom:15px; }
+.tech-text p { font-size:1.05rem; color:#444; line-height:1.7; margin-bottom:15px; }
+.tech-text ul { list-style:none; padding:0; }
+.tech-text ul li { margin-bottom:8px; }
+.tech-img { flex:1; min-width:300px; text-align:center; }
+.tech-img img { width:100%; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.15); }
+
+/* Extra Sections */
+.extra-section { max-width:1200px; margin:100px auto; text-align:center; }
+.extra-section h2 { font-size:3rem; font-weight:700; color:#0077b6; position:relative; display:inline-block; }
+.extra-section h2 span { position:absolute; bottom:-12px; left:50%; transform:translateX(-50%); width:100px; height:5px; background:linear-gradient(90deg,#00b4d8,#0077b6); border-radius:5px; }
+.extra-section p { margin-top:30px; font-size:1.2rem; line-height:1.9; }
+
+/* Responsive */
+@media (max-width:992px){
+  .stp-container { flex-direction:column; text-align:center; }
+  .tech-box, .tech-box.reverse { flex-direction:column; }
+  .stp-heading { font-size:2rem; }
+  .extra-section h2 { font-size:2.2rem; }
+}
+@media (max-width:576px){
+  .stp-heading { font-size:1.6rem; }
+  .extra-section h2 { font-size:1.8rem; }
+  .extra-section h2 span { width:70px; height:4px; }
+  .extra-section p { font-size:0.95rem; line-height:1.6; }
+}
+</style>
+
+<!-- ✅ AOS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>AOS.init({ duration:1200, once:true });</script>
+
+
+
+
+
+
+
+
+
+
+<!-- //////////////////////////////// OUR CLIENT////////////////////////////// -->
+<!-- Floating Contact Section -->
+<div class="floating-contact">
+  
+  <!-- Contact Button + Text Wrapper -->
+  <div class="contact-btn-wrapper">
+    <div class="vertical-text">Get in Touch</div>
+    <a href="contact.html" class="float-btn contact">
+      <i class="fas fa-info"></i>
+    </a>
+  </div>
+
+  <!-- WhatsApp Icon -->
+  <a href="https://wa.me/9766878070" target="_blank" class="float-btn whatsapp">
+    <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" alt="WhatsApp">
+  </a>
+
+</div>
+
+<!-- CSS -->
+<style>
+  .floating-contact {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 9999;
+  }
+
+  .contact-btn-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Vertical Text */
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px; /* place above button */
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 1px;
+  opacity: 1; /* ✅ Always visible */
+
+  /* ✅ White background styling */
+  background: #fff;
+  padding: 6px 4px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+  /* Common Button Style */
+  .float-btn {
+    background: #25D366;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: white; 
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .float-btn img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .float-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Contact Icon Different Color */
+  .float-btn.contact {
+    background:#F24D29 ;
+  }
+
+  /* ✅ Change <i> icon color to orange */
+  .float-btn.contact i {
+    color: white;
+  }
+</style>
+
+
+
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer" style="background: linear-gradient(135deg, #e8fdf3, #f7fff9, #d6fdea); color:#333; font-family:'Poppins', sans-serif; position:relative; overflow:hidden;">
+
+  <!-- Decorative Overlay -->
+  <div style="position:absolute; inset:0; background:radial-gradient(circle at top left, rgba(7,214,122,0.12), transparent 60%), radial-gradient(circle at bottom right, rgba(11,163,78,0.12), transparent 60%); z-index:0;"></div>
+
+  <!-- Top Section -->
+  <div class="footer-grid">
+
+    <!-- Logo + About -->
+    <div>
+      <img src="images/LOGO_02.png" alt="Aquagreen Logo" style="height:200px; margin-bottom:20px; max-width:100%;">
+      <p style="line-height:1.8; font-size:15px; color:#444; text-align:justify;">
+        At <strong>Aquagreen Tech Solutions</strong>, we are committed to advancing environmental sustainability by delivering innovative, cost-effective, and compliant solutions across water and wastewater treatment, pollution control board certification, energy management, water audits, industrial fabrication, and the provision of specialized water treatment chemicals.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-contact">
+      <h3 style="font-size:24px; font-family: 'Times New Roman', Times, serif; margin-bottom:18px; color:#f16136; letter-spacing:0.5px;">Contact Us</h3>
+      <p style="line-height:1.9; font-size:15px; color:#444; margin:0;">
+        <strong>Office Address:</strong><br>
+        Office No. 171, Jai Ganesh Vision B Wing, Akurdi, Pune 411035<br><br>
+        <strong>Registered Address:</strong><br>
+        A201, Renuka Gulmohar 2, B/H City One Mall, Morwadi, Pimpri Pune-411018<br><br>
+        <strong>Phone:</strong> 9766878070 / 7276368070<br>
+        <strong>Email:</strong> <a href="mailto:aquagreentechs@gmail.com" style="color:#0BA34E; text-decoration:none;">aquagreentechs@gmail.com</a>
+      </p>
+    </div>
+
+    <!-- Socials -->
+    <div class="footer-socials">
+      <h3 style="font-size:24px; font-family: 'Times New Roman', Times, serif; margin-bottom:18px; color:#f16136; letter-spacing:0.5px;">Follow Us</h3>
+      <div class="socials" style="display:flex; gap:18px; font-size:30px; justify-content:flex-end; align-items:center;">
+        <a href="#" class="social-icon"><i class="ri-facebook-circle-fill"></i></a>
+        <a href="#" class="social-icon"><i class="ri-linkedin-box-fill"></i></a>
+        <a href="https://www.instagram.com/aquagreen_tech_solutions/?igsh=a2k2c2l1cmtvajVw&utm_source=qr#" class="social-icon"><i class="ri-instagram-fill"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div style="text-align:center; padding:18px 20px; font-size:14px; color:#fff; background:linear-gradient(90deg,#6CC04A,#00CFFF,#3A8E3D); position:relative; z-index:1;">
+    © <script>document.write(new Date().getFullYear());</script> Aquagreen Tech Solutions. All Rights Reserved.<br>
+    <span style="font-size:13px; color:#f1f1f1;">Developed By <strong>DW INNOVATION PVT. LTD.</strong></span>
+  </div>
+
+  <style>
+    /* Grid layout */
+    .footer-grid {
+      max-width:1400px; 
+      margin:auto; 
+      display:grid; 
+      grid-template-columns: 1.2fr 1fr 0.8fr; 
+      gap:50px; 
+      padding:70px 20px 50px; 
+      position:relative; 
+      z-index:1; 
+      align-items:start;
+    }
+
+    /* Fix spacing */
+    .footer-contact {
+      text-align:left; 
+      margin-left:140px;
+    }
+    .footer-socials {
+      text-align:right;
+    }
+
+    /* General link hover */
+    #footer a {
+      color: #444;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    #footer a:hover {
+      color: #ff7b00 !important;
+      padding-left: 3px;
+    }
+
+    /* Social icons */
+    #footer .socials .social-icon {
+      color:#444;
+      transition:all 0.3s ease;
+    }
+    #footer .socials .social-icon:hover {
+      color:#07d67a !important;
+      transform:scale(1.25) rotate(8deg);
+    }
+
+    /* Responsive */
+    @media(max-width:1000px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align:center !important;
+        gap:30px;
+      }
+      .footer-contact {
+        margin-left:0 !important;
+        text-align:center !important;
+      }
+      .footer-socials {
+        text-align:center !important;
+      }
+      .footer-socials .socials {
+        justify-content:center !important;
+      }
+      .footer-grid img {
+        height:150px;
+      }
+    }
+
+    @media(max-width:600px) {
+      .footer-grid {
+        padding:50px 15px 30px;
+      }
+      .footer-grid img {
+        height:120px;
+      }
+      .socials {
+        font-size:26px !important;
+        gap:12px;
+      }
+    }
+  </style>
+
+</footer>  <!-- ================= SCRIPTS ================= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.min.js"></script>
+  <script>
+    // Hero Section Entrance Animation
+    function loadingAnimation() {
+      let tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      tl.from("nav", { y: -100, opacity: 0, filter: "blur(10px)", duration: 1.2, ease: "expo.out" })
+        .from("#page1 h1 span", { opacity: 0, y: 80, rotationX: 90, stagger: 0.05, duration: 1.2, ease: "back.out(1.8)" }, "-=0.6")
+        .from("#page1 p", { y: 60, opacity: 0, scale: 0.95, duration: 1 }, "-=0.8");
+    }
+   
+    function heroParallax() {
+      gsap.to("#page1 h1", { scrollTrigger: { trigger: "#page1", scroller: "#main", start: "top top", end: "bottom top", scrub: true }, y: 120, opacity: 0.6, ease: "none" });
+      gsap.to("#page1 p", { scrollTrigger: { trigger: "#page1", scroller: "#main", start: "top center", end: "bottom top", scrub: true }, y: 80, opacity: 0.4, ease: "none" });
+    }
+    
+
+    // Run animations
+    loadingAnimation(); glowPulse(); floatParticles(); heroParallax();
+  </script>
+
+
+
+<!-- GSAP Animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Animate headings
+  gsap.from("#about-us h2, #about-us h3", {
+    scrollTrigger: { trigger: "#about-us", start: "top 80%" },
+    y: 60, opacity: 0, duration: 1, stagger: 0.3, ease: "power3.out"
+  });
+
+  // Animate paragraphs + lists
+  gsap.from("#about-us p, #about-us ul li", {
+    scrollTrigger: { trigger: "#about-us", start: "top 85%" },
+    y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: "power3.out"
+  });
+
+  // Image animation
+  gsap.from("#about-us img", {
+    scrollTrigger: { trigger: "#about-us", start: "top 75%" },
+    scale: 0.8, opacity: 0, duration: 1.2, ease: "back.out(1.7)"
+  });
+
+  // Floating pulse effect
+  gsap.to("#about-us img", {
+    y: -15,
+    repeat: -1,
+    yoyo: true,
+    duration: 3,
+    ease: "sine.inOut"
+  });
+
+</script>
+
+
+
+</body>
+</html>

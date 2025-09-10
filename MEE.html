@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aquagreen TECH SOLUTIONS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+   background:linear-gradient(135deg, #f2f9ff 0%, #ffffff 100%); 
+  }
+
+  /* ================= NAVBAR ================= */
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 0px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+    z-index: 1000;
+  }
+
+  .navbar.scrolled {
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 25%, #00CFFF 60%, #6CC04A 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid rgba(0, 207, 255, 0.6);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    transition: all 0.5s ease-in-out;
+  }
+
+  .nav-links li,
+  .dropdown-menu li,
+  .sub-dropdown-menu li {
+    list-style: none;
+  }
+
+  .logo img {
+    height: 100px;
+  }
+
+  .menu-toggle {
+    display: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-links li {
+    position: relative;
+  }
+
+  .nav-links > li > a {
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #444;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links > li > a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #00CFFF, #6CC04A);
+    transition: width 0.3s ease-in-out;
+  }
+
+  .nav-links > li > a:hover {
+    color: #ff7b00;
+  }
+
+  .nav-links > li > a:hover::after {
+    width: 100%;
+  }
+
+  /* ================= DESKTOP DROPDOWNS ================= */
+  .dropdown-menu,
+  .sub-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    background: #fff;
+    min-width: 200px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    flex-direction: column;
+    z-index: 1000;
+  }
+
+  .dropdown-menu a,
+  .sub-dropdown-menu a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .dropdown-menu a:hover,
+  .sub-dropdown-menu a:hover {
+    background: #ff7b00;
+    color: white;
+  }
+
+  .nav-links li:hover > .dropdown-menu {
+    display: flex;
+  }
+
+  .sub-dropdown:hover > .sub-dropdown-menu {
+    display: flex;
+    top: 0;
+    left: 100%;
+  }
+
+  .arrow {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+  }
+
+  .arrow.rotate {
+    transform: rotate(180deg);
+  }
+
+  /* ================= MOBILE VIEW ================= */
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 15px 20px;
+      background: rgba(0, 0, 0, 0.95);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Logo scales */
+    .logo img {
+      height: 60px;
+      max-width: 160px;
+    }
+
+    /* Hamburger menu */
+    .menu-toggle {
+      display: block;
+      font-size: 28px;
+      color: #fff;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    /* Sidebar Nav */
+    .nav-links {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      height: 100vh;
+      width: 260px;
+      background: #111;
+      flex-direction: column;
+      padding: 80px 20px;
+      transition: left 0.3s ease-in-out;
+      overflow-y: auto;
+    }
+
+    .nav-links.active {
+      left: 0;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    /* Sidebar Links */
+    .nav-links > li {
+      width: 100%;
+    }
+
+    .nav-links > li > a {
+      color: #fff;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Sidebar Dropdown (Mobile) */
+    .dropdown-menu {
+      background: #1a1a1a;
+      margin: 5px 0 10px 0;
+      border-radius: 6px;
+      padding: 6px 0;
+      display: none;
+      flex-direction: column;
+    }
+
+    .dropdown-menu a {
+      color: #ddd;
+      font-size: 15px;
+      padding: 12px 18px;
+      display: block;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: normal;   /* allow wrapping */
+      word-break: break-word; /* break long words */
+      line-height: 1.4em;
+    }
+
+    .dropdown-menu a:hover {
+      background: #262626;
+      color: #ffcc00;
+    }
+
+    .dropdown-menu.show {
+      display: flex !important;
+    }
+
+    /* Arrow improvements */
+    .arrow {
+      font-size: 12px;
+      margin-left: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .arrow.rotate {
+      transform: rotate(180deg);
+    }
+
+    /* Mobile-only extra links */
+    .mobile-only {
+      display: block;
+    }
+
+    .mobile-only a {
+      color: #ffcc00;
+      font-weight: bold;
+    }
+  }
+
+  /* ================= RESPONSIVE SWITCH ================= */
+  .navbar-desktop { display: flex; }
+  .navbar-mobile { display: none; }
+
+  @media (max-width: 768px) {
+    .navbar-desktop { display: none; }
+    .navbar-mobile { display: flex; }
+  }
+</style>
+
+</head>
+<body>
+
+  <!-- Navbar -->
+<!-- DESKTOP NAVBAR -->
+<!-- DESKTOP NAVBAR -->
+<nav class="navbar navbar-desktop" id="navbarDesktop">
+  <a href="index.html" class="logo">
+    <img src="images/LOGO_02.png" alt="Aquagreen Logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="About.html">ABOUT US</a></li>
+
+    <!-- Products -->
+    <li class="dropdown">
+<a href="PRODUCT.html" style="color:#ff7b00;">PRODUCTS</a>
+
+      <ul class="dropdown-menu">
+     
+        <li><a href="STP.html">Sewage Treatment Plants (STP)</a></li>
+        <li><a href="ETP.html">Effluent Treatment Plants (ETP)</a></li>
+        <li><a href="CETP.html">Common Effluent Treatment Plants (CETP)</a></li>
+        <li><a href="RO.html">Reverse Osmosis (RO)</a></li>
+        <li><a href="MEE.html">Multiple Effect Evaporators (MEE)</a></li>
+        <li><a href="ZLD.html">Zero Liquid Discharge Systems (ZLD)</a></li>
+        <li><a href="Softnres.html">Softeners Plant</a></li>
+        <li><a href="DM.html">Demineralization Plants (DM)</a></li>
+        <li><a href="Ozonw_SyS.html">Ozone System</a></li>
+        <li><a href="UF.html">Ultrafiltration System (UF)</a></li>
+        <li><a href="DAF.html">Dissolved Air Flotation Unit (DAF)</a></li>
+        <li><a href="Clasifier.html">Primary & Secondary Clarifier</a></li>
+        <li><a href="Wet.html">Wet Fume Scrubber</a></li>
+        <li><a href="OCEMS.html">Online Continuous Effluent Monitoring System(OCEMS)</a></li>
+      </ul>
+    </li>
+
+    <!-- Services -->
+    <li class="dropdown">
+      <a href="Services.html">SERVICES</a>
+      <ul class="dropdown-menu">
+        <li><a href="AMC.html">AMC Services/ Operation & Maintenance Services</a></li>
+        <li><a href="Env_Monitoring.html">Environmental Monitoring</a></li>
+        <li><a href="ENv_Managment.html">Environmental Management</a></li>
+        <li><a href="EPR.html">EPR Registration</a></li>
+        <li><a href="CGWA.html">NOC from CGWA</a></li>
+        <li><a href="MPCB.html">MPCB Consent Management</a></li>
+        <li><a href="CHEmical.html">Chemicals Supply</a></li>
+      </ul>
+    </li>
+
+    <li><a href="Our_Work.html">PROJETCS</a></li>
+         <li><a href="Gallery.html">OUR CULTURE</a></li>
+    <li><a href="Career.html">CAREER</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- MOBILE NAVBAR -->
+<nav class="navbar navbar-mobile" id="navbarMobile">
+  <a href="index.html" class="logo">
+    <img src="images/LOGO_02.png" alt="Aquagreen Logo">
+  </a>
+  <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="About.html">ABOUT US</a></li>
+
+    <!-- Mobile Products -->
+    <li class="dropdown">
+      <a href="#" class="dropdown-toggle">
+        PRODUCTS <span class="arrow">▼</span>
+      </a>
+      <ul class="dropdown-menu">
+        <li><a href="STP.html">Sewage Treatment Plants (STP)</a></li>
+        <li><a href="ETP.html">Effluent Treatment Plants (ETP)</a></li>
+        <li><a href="CETP.html">Common Effluent Treatment Plants (CETP)</a></li>
+        <li><a href="RO.html">Reverse Osmosis (RO)</a></li>
+        <li><a href="MEE.html">Multiple Effect Evaporators (MEE)</a></li>
+        <li><a href="ZLD.html">Zero Liquid Discharge Systems (ZLD)</a></li>
+        <li><a href="Softnres.html">Softeners Plant</a></li>
+        <li><a href="DM.html">Demineralization Plants (DM)</a></li>
+        <li><a href="Ozonw_SyS.html">Ozone System</a></li>
+        <li><a href="UF.html">Ultrafiltration System (UF)</a></li>
+        <li><a href="DAF.html">Dissolved Air Flotation Unit (DAF)</a></li>
+        <li><a href="Clasifier.html">Primary & Secondary Clarifier</a></li>
+        <li><a href="Wet.html">Wet Fume Scrubber</a></li>
+        <li><a href="OCEMS.html">Online Continuous Effluent Monitoring System(OCEMS)</a></li>
+        <!-- All Products Button -->
+               <li><a href="PRODUCT.html" style="font-weight:bold; color:#ff7b00;">All Products →</a></li>
+      </ul>
+    </li>
+
+    <!-- Mobile Services -->
+    <li class="dropdown">
+      <a href="#" class="dropdown-toggle">
+        SERVICES <span class="arrow">▼</span>
+      </a>
+      <ul class="dropdown-menu">
+        <li><a href="AMC.html">AMC Services/ Operation & Maintenance Services</a></li>
+        <li><a href="Env_Monitoring.html">Environmental Monitoring</a></li>
+        <li><a href="ENv_Managment.html">Environmental Management</a></li>
+        <li><a href="EPR.html">EPR Registration</a></li>
+        <li><a href="CGWA.html">NOC from CGWA</a></li>
+        <li><a href="MPCB.html">MPCB Consent Management</a></li>
+        <li><a href="CHEmical.html">Chemicals Supply</a></li>
+        <li><a href="Services.html" style="font-weight:bold; color:#ff7b00;">All Services →</a></li>
+      </ul>
+    </li>
+
+    <li><a href="Our_Work.html">PROJETCS</a></li>
+         <li><a href="Gallery.html">OUR CULTURE</a></li>
+    <li><a href="Career.html">CAREER</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+
+<div class="overlay" id="overlay"></div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const overlay = document.getElementById('overlay');
+
+const navbarDesktop = document.getElementById('navbarDesktop');
+const navbarMobile = document.getElementById('navbarMobile');
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbarDesktop?.classList.add('scrolled');
+    navbarMobile?.classList.add('scrolled');
+  } else {
+    navbarDesktop?.classList.remove('scrolled');
+    navbarMobile?.classList.remove('scrolled');
+  }
+});
+
+    // Mobile menu toggle
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      overlay.classList.toggle('show');
+    });
+
+    overlay.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      overlay.classList.remove('show');
+      closeAllMenus();
+    });
+
+    // Dropdown toggle
+    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          const menu = toggle.nextElementSibling;
+          const arrow = toggle.querySelector('.arrow');
+          menu.classList.toggle('show');
+          arrow.classList.toggle('rotate');
+          closeOthers(menu, '.dropdown-menu');
+        }
+      });
+    });
+
+    // Sub-dropdown toggle
+    document.querySelectorAll('.sub-dropdown > a').forEach(sub => {
+      sub.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          const subMenu = sub.nextElementSibling;
+          subMenu.classList.toggle('show');
+          closeOthers(subMenu, '.sub-dropdown-menu');
+        }
+      });
+    });
+
+    function closeOthers(current, selector) {
+      document.querySelectorAll(selector).forEach(menu => {
+        if (menu !== current) menu.classList.remove('show');
+      });
+      document.querySelectorAll('.arrow').forEach(arrow => {
+        if (!arrow.closest(selector).classList.contains('show')) {
+          arrow.classList.remove('rotate');
+        }
+      });
+    }
+
+    function closeAllMenus() {
+      document.querySelectorAll('.dropdown-menu, .sub-dropdown-menu').forEach(menu => {
+        menu.classList.remove('show');
+      });
+      document.querySelectorAll('.arrow').forEach(arrow => {
+        arrow.classList.remove('rotate');
+      });
+    }
+
+    // Close sidebar after clicking a link
+    document.querySelectorAll('.nav-links > li > a:not(.dropdown-toggle)').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          navLinks.classList.remove('active');
+          overlay.classList.remove('show');
+          closeAllMenus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+<!-- CSTP Section -->
+<!-- MEE Section -->
+<!-- MEE Section -->
+<section id="mee" style="padding:120px 20px; background:linear-gradient(135deg, #f2f9ff 0%, #ffffff 100%); font-family:'Poppins', sans-serif; overflow:hidden;">
+
+  <div style="max-width:1200px; margin:auto; display:flex; flex-wrap:wrap; align-items:center; gap:50px;">
+
+    <!-- Left Image -->
+    <div style="flex:1; min-width:300px; text-align:center;" data-aos="fade-right" data-aos-duration="1000">
+      <img src="images/MEE.jpg" 
+           alt="Multi Effect Evaporator" 
+           style="width:100%; border-radius:15px; box-shadow:0 12px 35px rgba(0,0,0,0.15); transition:transform 0.5s ease, box-shadow 0.5s ease; cursor:pointer;"
+           onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 20px 50px rgba(0,0,0,0.25)';"
+           onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 12px 35px rgba(0,0,0,0.15)';">
+    </div>
+
+    <!-- Right Content -->
+    <div style="flex:1; min-width:300px;" data-aos="fade-left" data-aos-duration="1000">
+
+      <h2 style="font-size:2.8rem; font-family: 'Times New Roman', Times, serif; font-weight:800; margin-bottom:25px; color: #374b95 ;">
+        Multi Effect Evaporator (MEE)
+      </h2>
+
+      <p style="font-size:1.1rem; color:#333; margin-bottom:25px; line-height:1.7;">
+        Designed for **energy-efficient evaporation and concentration**, MEE systems are ideal for chemicals, pharmaceuticals, food & beverages, textiles, sugar processing, and wastewater concentration.
+      </p>
+
+      <!-- Highlight Box -->
+      <p style="font-size:1rem; color:#555; background:#e0f7ff; padding:15px 20px; border-left:5px solid #00b4d8; border-radius:10px; margin-bottom:35px;">
+        ✔ Cascading evaporation for energy savings &nbsp; | &nbsp; ✔ High concentration capability &nbsp; | &nbsp; ✔ Vacuum operation for sensitive solutions &nbsp; | &nbsp; ✔ Automated PLC-controlled operation
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Features & Advantages Cards -->
+  <div style="max-width:1200px; margin:auto; margin-top:80px;" data-aos="fade-up" data-aos-duration="1000">
+    
+    <h3 style="font-size:2.2rem; font-family: 'Times New Roman', Times, serif; font-weight:700; color:#374b95 ; margin-bottom:35px; border-left:5px solid #F24D29; padding-left:12px;">
+      Key Features & Advantages
+    </h3>
+
+    <div style="display:flex; flex-wrap:wrap; gap:30px;">
+
+      <!-- Card 1 -->
+      <div style="flex:1; min-width:280px; background:#fff; border-radius:12px; padding:25px; box-shadow:0 10px 25px rgba(0,0,0,0.08); transition:0.3s;">
+        <h4 style="color:black; font-size: 20px; font-weight:600; margin-bottom:20px;">Energy & Efficiency</h4>
+        <ul style="list-style:none; padding:0; margin:0; color:#444; line-height:1.7;">
+          <li>✔ Cascading evaporation reduces steam & energy consumption</li>
+          <li>✔ Vacuum operation preserves heat-sensitive compounds</li>
+          <li>✔ Integrated condensate recovery enhances water efficiency</li>
+        </ul>
+      </div>
+
+      <!-- Card 2 -->
+      <div style="flex:1; min-width:280px; background:#fff; border-radius:12px; padding:25px; box-shadow:0 10px 25px rgba(0,0,0,0.08); transition:0.3s;">
+        <h4 style="color:black; font-size: 20px; font-weight:600; margin-bottom:20px;">Construction & Durability</h4>
+        <ul style="list-style:none; padding:0; margin:0; color:#444; line-height:1.7;">
+          <li>✔ Robust, corrosion-resistant stainless steel or titanium construction</li>
+          <li>✔ Handles acidic, alkaline, and saline solutions</li>
+          <li>✔ Long operational life with minimal downtime</li>
+        </ul>
+      </div>
+
+      <!-- Card 3 -->
+      <div style="flex:1; min-width:280px; background:#fff; border-radius:12px; padding:25px; box-shadow:0 10px 25px rgba(0,0,0,0.08); transition:0.3s;">
+        <h4 style="color:black; font-size: 20px; font-weight:600; margin-bottom:20px;">Automation & Control</h4>
+        <ul style="list-style:none; padding:0; margin:0; color:#444; line-height:1.7;">
+          <li>✔ PLC-controlled operation for precise temperature & level control</li>
+          <li>✔ Safety interlocks reduce human intervention</li>
+          <li>✔ Ensures consistent evaporation and product quality</li>
+        </ul>
+      </div>
+
+      <!-- Card 4 -->
+      <div style="flex:1; min-width:280px; background:#fff; border-radius:12px; padding:25px; box-shadow:0 10px 25px rgba(0,0,0,0.08); transition:0.3s;">
+        <h4 style="color:black; font-size: 20px; font-weight:600; margin-bottom:20px;">Applications</h4>
+        <ul style="list-style:none; padding:0; margin:0; color:#444; line-height:1.7;">
+          <li>✔ Chemical, pharmaceutical & food industries</li>
+          <li>✔ Textiles & sugar processing</li>
+          <li>✔ Wastewater concentration & resource recovery</li>
+          <li>✔ Customizable for various feed compositions & viscosities</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+
+<!-- AOS Library -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1200,
+    once: true
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- //////////////////////////////// OUR CLIENT////////////////////////////// -->
+<!-- Floating Contact Section -->
+<div class="floating-contact">
+  
+  <!-- Contact Button + Text Wrapper -->
+  <div class="contact-btn-wrapper">
+    <div class="vertical-text">Get in Touch</div>
+    <a href="contact.html" class="float-btn contact">
+      <i class="fas fa-info"></i>
+    </a>
+  </div>
+
+  <!-- WhatsApp Icon -->
+  <a href="https://wa.me/9766878070" target="_blank" class="float-btn whatsapp">
+    <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" alt="WhatsApp">
+  </a>
+
+</div>
+
+<!-- CSS -->
+<style>
+  .floating-contact {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 9999;
+  }
+
+  .contact-btn-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Vertical Text */
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px; /* place above button */
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 1px;
+  opacity: 1; /* ✅ Always visible */
+
+  /* ✅ White background styling */
+  background: #fff;
+  padding: 6px 4px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+  /* Common Button Style */
+  .float-btn {
+    background: #25D366;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: white; 
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .float-btn img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .float-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Contact Icon Different Color */
+  .float-btn.contact {
+    background:#F24D29 ;
+  }
+
+  /* ✅ Change <i> icon color to orange */
+  .float-btn.contact i {
+    color: white;
+  }
+</style>
+
+
+
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer" style="background: linear-gradient(135deg, #e8fdf3, #f7fff9, #d6fdea); color:#333; font-family:'Poppins', sans-serif; position:relative; overflow:hidden;">
+
+  <!-- Decorative Overlay -->
+  <div style="position:absolute; inset:0; background:radial-gradient(circle at top left, rgba(7,214,122,0.12), transparent 60%), radial-gradient(circle at bottom right, rgba(11,163,78,0.12), transparent 60%); z-index:0;"></div>
+
+  <!-- Top Section -->
+  <div class="footer-grid">
+
+    <!-- Logo + About -->
+    <div>
+      <img src="images/LOGO_02.png" alt="Aquagreen Logo" style="height:200px; margin-bottom:20px; max-width:100%;">
+      <p style="line-height:1.8; font-size:15px; color:#444; text-align:justify;">
+        At <strong>Aquagreen Tech Solutions</strong>, we are committed to advancing environmental sustainability by delivering innovative, cost-effective, and compliant solutions across water and wastewater treatment, pollution control board certification, energy management, water audits, industrial fabrication, and the provision of specialized water treatment chemicals.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-contact">
+      <h3 style="font-size:24px; font-family: 'Times New Roman', Times, serif; margin-bottom:18px; color:#f16136; letter-spacing:0.5px;">Contact Us</h3>
+      <p style="line-height:1.9; font-size:15px; color:#444; margin:0;">
+        <strong>Office Address:</strong><br>
+        Office No. 171, Jai Ganesh Vision B Wing, Akurdi, Pune 411035<br><br>
+        <strong>Registered Address:</strong><br>
+        A201, Renuka Gulmohar 2, B/H City One Mall, Morwadi, Pimpri Pune-411018<br><br>
+        <strong>Phone:</strong> 9766878070 / 7276368070<br>
+        <strong>Email:</strong> <a href="mailto:aquagreentechs@gmail.com" style="color:#0BA34E; text-decoration:none;">aquagreentechs@gmail.com</a>
+      </p>
+    </div>
+
+    <!-- Socials -->
+    <div class="footer-socials">
+      <h3 style="font-size:24px; font-family: 'Times New Roman', Times, serif; margin-bottom:18px; color:#f16136; letter-spacing:0.5px;">Follow Us</h3>
+      <div class="socials" style="display:flex; gap:18px; font-size:30px; justify-content:flex-end; align-items:center;">
+        <a href="#" class="social-icon"><i class="ri-facebook-circle-fill"></i></a>
+        <a href="#" class="social-icon"><i class="ri-linkedin-box-fill"></i></a>
+        <a href="https://www.instagram.com/aquagreen_tech_solutions/?igsh=a2k2c2l1cmtvajVw&utm_source=qr#" class="social-icon"><i class="ri-instagram-fill"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div style="text-align:center; padding:18px 20px; font-size:14px; color:#fff; background:linear-gradient(90deg,#6CC04A,#00CFFF,#3A8E3D); position:relative; z-index:1;">
+    © <script>document.write(new Date().getFullYear());</script> Aquagreen Tech Solutions. All Rights Reserved.<br>
+    <span style="font-size:13px; color:#f1f1f1;">Developed By <strong>DW INNOVATION PVT. LTD.</strong></span>
+  </div>
+
+  <style>
+    /* Grid layout */
+    .footer-grid {
+      max-width:1400px; 
+      margin:auto; 
+      display:grid; 
+      grid-template-columns: 1.2fr 1fr 0.8fr; 
+      gap:50px; 
+      padding:70px 20px 50px; 
+      position:relative; 
+      z-index:1; 
+      align-items:start;
+    }
+
+    /* Fix spacing */
+    .footer-contact {
+      text-align:left; 
+      margin-left:140px;
+    }
+    .footer-socials {
+      text-align:right;
+    }
+
+    /* General link hover */
+    #footer a {
+      color: #444;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    #footer a:hover {
+      color: #ff7b00 !important;
+      padding-left: 3px;
+    }
+
+    /* Social icons */
+    #footer .socials .social-icon {
+      color:#444;
+      transition:all 0.3s ease;
+    }
+    #footer .socials .social-icon:hover {
+      color:#07d67a !important;
+      transform:scale(1.25) rotate(8deg);
+    }
+
+    /* Responsive */
+    @media(max-width:1000px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align:center !important;
+        gap:30px;
+      }
+      .footer-contact {
+        margin-left:0 !important;
+        text-align:center !important;
+      }
+      .footer-socials {
+        text-align:center !important;
+      }
+      .footer-socials .socials {
+        justify-content:center !important;
+      }
+      .footer-grid img {
+        height:150px;
+      }
+    }
+
+    @media(max-width:600px) {
+      .footer-grid {
+        padding:50px 15px 30px;
+      }
+      .footer-grid img {
+        height:120px;
+      }
+      .socials {
+        font-size:26px !important;
+        gap:12px;
+      }
+    }
+  </style>
+
+</footer>  <!-- ================= SCRIPTS ================= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.min.js"></script>
+  <script>
+    // Hero Section Entrance Animation
+    function loadingAnimation() {
+      let tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      tl.from("nav", { y: -100, opacity: 0, filter: "blur(10px)", duration: 1.2, ease: "expo.out" })
+        .from("#page1 h1 span", { opacity: 0, y: 80, rotationX: 90, stagger: 0.05, duration: 1.2, ease: "back.out(1.8)" }, "-=0.6")
+        .from("#page1 p", { y: 60, opacity: 0, scale: 0.95, duration: 1 }, "-=0.8");
+    }
+   
+    function heroParallax() {
+      gsap.to("#page1 h1", { scrollTrigger: { trigger: "#page1", scroller: "#main", start: "top top", end: "bottom top", scrub: true }, y: 120, opacity: 0.6, ease: "none" });
+      gsap.to("#page1 p", { scrollTrigger: { trigger: "#page1", scroller: "#main", start: "top center", end: "bottom top", scrub: true }, y: 80, opacity: 0.4, ease: "none" });
+    }
+    
+
+    // Run animations
+    loadingAnimation(); glowPulse(); floatParticles(); heroParallax();
+  </script>
+
+
+
+<!-- GSAP Animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Animate headings
+  gsap.from("#about-us h2, #about-us h3", {
+    scrollTrigger: { trigger: "#about-us", start: "top 80%" },
+    y: 60, opacity: 0, duration: 1, stagger: 0.3, ease: "power3.out"
+  });
+
+  // Animate paragraphs + lists
+  gsap.from("#about-us p, #about-us ul li", {
+    scrollTrigger: { trigger: "#about-us", start: "top 85%" },
+    y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: "power3.out"
+  });
+
+  // Image animation
+  gsap.from("#about-us img", {
+    scrollTrigger: { trigger: "#about-us", start: "top 75%" },
+    scale: 0.8, opacity: 0, duration: 1.2, ease: "back.out(1.7)"
+  });
+
+  // Floating pulse effect
+  gsap.to("#about-us img", {
+    y: -15,
+    repeat: -1,
+    yoyo: true,
+    duration: 3,
+    ease: "sine.inOut"
+  });
+
+</script>
+
+
+
+</body>
+</html>
